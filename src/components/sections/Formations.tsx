@@ -51,7 +51,7 @@ export function Formations() {
                   <h3 className="mb-3 text-2xl font-extrabold text-ibms-ink">{selected.title}</h3>
                   <p className="mb-5 text-sm leading-relaxed text-ibms-slateDark">{selected.desc}</p>
                   <div className="mb-5 flex flex-wrap gap-3 text-xs text-ibms-slate"><span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-ibms-blue" />{selected.duration}</span><span className="flex items-center gap-1"><Monitor className="h-3.5 w-3.5 text-ibms-blue" />{selected.format}</span></div>
-                  <p className="mb-5 text-base font-extrabold text-[#ff6a00]">{selected.price}</p>
+                  <p className="mb-5 text-base font-extrabold text-ibms-blue">{selected.price}</p>
                   <Link to={`/formations/${selected.num}`} className="btn-primary w-full justify-center">Voir le programme <ArrowRight className="h-4 w-4" /></Link>
                 </div>
               </div>

@@ -78,7 +78,7 @@ export function FormationDetailPage() {
                 <div className="sticky top-28 border border-ibms-veil bg-ibms-cream p-6">
                   <h3 className="mb-5 text-lg font-extrabold text-ibms-ink">Informations clés</h3>
                   <ul className="space-y-4">
-                    <li className="flex items-center gap-3"><Signal className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Tarif</div><div className="text-sm font-extrabold text-[#ff6a00]">{formation.price}</div></div></li>
+                    <li className="flex items-center gap-3"><Signal className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Tarif</div><div className="text-sm font-extrabold text-ibms-blue">{formation.price}</div></div></li>
                     <li className="flex items-center gap-3"><Clock className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Durée</div><div className="text-sm font-semibold text-ibms-ink">{formation.duration}</div></div></li>
                     <li className="flex items-center gap-3"><Monitor className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Format</div><div className="text-sm font-semibold text-ibms-ink">{formation.format}</div></div></li>
                     <li className="flex items-center gap-3"><Check className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Attestation</div><div className="text-sm font-semibold text-ibms-ink">Remise à la fin de la formation</div></div></li>

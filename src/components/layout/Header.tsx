@@ -57,13 +57,13 @@ export function Header() {
         {/* Bandeau rentrée : inscription Tally */}
         <div className="bg-gradient-to-r from-ibms-navy via-ibms-blue to-ibms-navy text-white">
           <div className="container-ibms flex items-center justify-center gap-3 py-2.5 sm:gap-5 sm:py-3">
-            <span className="hidden shrink-0 rounded-full bg-[#ff6a00] px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-white sm:inline-flex">
+            <span className="hidden shrink-0 rounded-full bg-ibms-cyan px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-ibms-navy sm:inline-flex">
               Rentrée 2027
             </span>
             <span className="text-base font-extrabold leading-tight sm:text-xl">
               <span className="sm:hidden">Rentrée : 18 janv. 2027</span>
               <span className="hidden sm:inline">
-                Rentrée le <span className="text-[#ff8a33]">18 janvier 2027</span> · Inscriptions ouvertes
+                Rentrée le <span className="text-ibms-cyanLight">18 janvier 2027</span> · Inscriptions ouvertes
               </span>
             </span>
             <a
@@ -149,7 +149,7 @@ export function Header() {
                 href="https://form.jotform.com/261413065241042"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#ff6a00] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-xl bg-ibms-blueLight px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
               >
                 Choisir une formation
               </a>
@@ -190,7 +190,7 @@ export function Header() {
             href="https://form.jotform.com/261413065241042"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center rounded-xl bg-[#ff6a00] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
+            className="w-full inline-flex items-center justify-center rounded-xl bg-ibms-blueLight px-4 py-3 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
             onClick={() => setMobileOpen(false)}
           >
             Choisir une formation

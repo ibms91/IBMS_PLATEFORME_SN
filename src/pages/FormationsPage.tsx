@@ -139,7 +139,7 @@ export function FormationsPage() {
                         </span>
                       </div>
 
-                      <p className="mt-4 text-sm font-extrabold text-[#ff6a00]">{f.price}</p>
+                      <p className="mt-4 text-sm font-extrabold text-ibms-blue">{f.price}</p>
 
                       {/* Boutons d'action */}
                       <div className="mt-6 flex flex-wrap items-center gap-3">
