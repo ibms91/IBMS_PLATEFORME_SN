@@ -9,15 +9,16 @@ type PageLayoutProps = {
   title: ReactNode;
   intro: string;
   children: ReactNode;
+  highlight?: ReactNode;
 };
 
-export function PageLayout({ num, label, title, intro, children }: PageLayoutProps) {
+export function PageLayout({ num, label, title, intro, children, highlight }: PageLayoutProps) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="pt-[7.5rem] sm:pt-[7.75rem]">
+    <div className="pt-[8.75rem] sm:pt-[9.5rem]">
       <section className="relative overflow-hidden bg-gradient-navy py-16 text-white md:py-24">
         <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/30" />
@@ -37,6 +38,11 @@ export function PageLayout({ num, label, title, intro, children }: PageLayoutPro
           <Reveal delay={200}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/60">{intro}</p>
           </Reveal>
+          {highlight && (
+            <Reveal delay={250}>
+              <div className="mt-8 max-w-3xl">{highlight}</div>
+            </Reveal>
+          )}
           <Reveal delay={300}>
             <div className="mt-8 flex items-center gap-2 text-sm text-white/40">
               <Link to="/" className="font-semibold text-white/60 transition-colors hover:text-ibms-cyan">Accueil</Link>

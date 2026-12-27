@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -13,42 +13,18 @@ import {
 } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
-import { formations, trainingProjects } from '@/data/site';
+import { RentreeBlock, INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
+import { formations, trainingProjects, PAIEMENT_2027, COACH_2027 } from '@/data/site';
 
 export function FormationsPage() {
   const [query, setQuery] = useState('');
-  const [level, setLevel] = useState('all');
-  const [format, setFormat] = useState('all');
-  const [showFilters, setShowFilters] = useState(false);
-
-  const levels = useMemo(
-    () => ['all', ...new Set(formations.map((f) => f.level))],
-    []
-  );
-
-  const formats = useMemo(
-    () => ['all', ...new Set(formations.map((f) => f.format))],
-    []
-  );
-
-  const filtered = formations.filter((f) => {
-    const matchesQuery =
+  const filtered = formations.filter(
+    (f) =>
       f.title.toLowerCase().includes(query.toLowerCase()) ||
-      f.desc.toLowerCase().includes(query.toLowerCase());
+      f.desc.toLowerCase().includes(query.toLowerCase())
+  );
 
-    const matchesLevel = level === 'all' || f.level === level;
-    const matchesFormat = format === 'all' || f.format === format;
-
-    return matchesQuery && matchesLevel && matchesFormat;
-  });
-
-  const resetFilters = () => {
-    setQuery('');
-    setLevel('all');
-    setFormat('all');
-  };
-
-  const hasFilters = query || level !== 'all' || format !== 'all';
+  const resetFilters = () => setQuery('');
 
   return (
     <PageLayout
@@ -60,6 +36,7 @@ export function FormationsPage() {
           <span className="text-ibms-cyan">monde de demain.</span>
         </>
       }
+      highlight={<RentreeBlock variant="dark" />}
       intro="Des programmes structurants et certifiants, conçus pour répondre aux besoins réels du marché et accompagner chaque talent vers l'excellence."
     >
       <section className="section-pad bg-white">
@@ -79,49 +56,19 @@ export function FormationsPage() {
               />
             </div>
 
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-ibms-veil px-4 py-3 text-sm font-semibold text-ibms-ink transition-colors hover:border-ibms-blue/30 hover:bg-ibms-light md:hidden"
-            >
-              <SlidersHorizontal className="h-4 w-4" />
-              Filtres
-            </button>
-
-            <div className={`${showFilters ? 'flex' : 'hidden'} flex-wrap gap-2 md:flex`}>
-              <select
-                value={level}
-                onChange={(e) => setLevel(e.target.value)}
-                className="rounded-xl border border-ibms-veil bg-ibms-cream px-4 py-3 text-sm font-semibold text-ibms-ink focus:border-ibms-blue focus:outline-none"
+            {query && (
+              <button
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1 rounded-xl border border-ibms-veil px-3 py-3 text-sm text-ibms-slate hover:text-ibms-blue"
               >
-                {levels.map((l) => (
-                  <option key={l} value={l}>
-                    {l === 'all' ? 'Tous niveaux' : l}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={format}
-                onChange={(e) => setFormat(e.target.value)}
-                className="rounded-xl border border-ibms-veil bg-ibms-cream px-4 py-3 text-sm font-semibold text-ibms-ink focus:border-ibms-blue focus:outline-none"
-              >
-                {formats.map((f) => (
-                  <option key={f} value={f}>
-                    {f === 'all' ? 'Tous formats' : f}
-                  </option>
-                ))}
-              </select>
-
-              {hasFilters && (
-                <button
-                  onClick={resetFilters}
-                  className="inline-flex items-center gap-1 rounded-xl border border-ibms-veil px-3 py-3 text-sm text-ibms-slate hover:text-ibms-blue"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
+
+          <p className="mb-6 rounded-xl bg-ibms-light px-4 py-3 text-sm font-semibold text-ibms-ink">
+            {PAIEMENT_2027}. {COACH_2027}
+          </p>
 
           <div className="mb-6 text-sm text-ibms-slate">
             {filtered.length} formation{filtered.length > 1 ? 's' : ''}
@@ -182,11 +129,6 @@ export function FormationsPage() {
 
                       <div className="flex flex-wrap items-center gap-4 text-xs text-ibms-slate">
                         <span className="flex items-center gap-1">
-                          <Signal className="h-3.5 w-3.5" />
-                          {f.level}
-                        </span>
-
-                        <span className="flex items-center gap-1">
                           <Clock className="h-3.5 w-3.5" />
                           {f.duration}
                         </span>
@@ -196,6 +138,8 @@ export function FormationsPage() {
                           {f.format}
                         </span>
                       </div>
+
+                      <p className="mt-4 text-sm font-extrabold text-[#ff6a00]">{f.price}</p>
 
                       {/* Boutons d'action */}
                       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -207,13 +151,15 @@ export function FormationsPage() {
                           <ArrowRight className="h-4 w-4" />
                         </Link>
 
-                        <Link
-                          to={`/inscription/${f.num}`}
+                        <a
+                          href={INSCRIPTION_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
                         >
                           S'inscrire
                           <ArrowRight className="h-4 w-4" />
-                        </Link>
+                        </a>
                       </div>
                     </div>
                   </div>

@@ -18,12 +18,12 @@ const footerNav = [
   {
     title: 'Formations',
     links: [
-      { label: 'Développement Web', path: '/formations/01' },
-      { label: 'Data & IA', path: '/formations/02' },
-      { label: 'Cybersécurité', path: '/formations/03' },
-      { label: 'UI/UX Design', path: '/formations/04' },
-      { label: 'Marketing Digital', path: '/formations/05' },
-      { label: 'Gestion de Projet', path: '/formations/06' },
+      { label: 'Cybersécurité', path: '/formations/01' },
+      { label: 'Développeur Web et IA', path: '/formations/02' },
+      { label: 'Développeur Fullstack', path: '/formations/03' },
+      { label: 'UX design', path: '/formations/04' },
+      { label: 'Data Analyst', path: '/formations/05' },
+      { label: 'Marketing digital', path: '/formations/10' },
     ],
   },
   {
@@ -51,7 +51,7 @@ export function Footer() {
             <Logo variant="light" />
             <p className="mt-6 text-sm text-white/50 leading-relaxed max-w-xs">
               Façonner l'avenir par la technologie, l'éducation et la collaboration.
-              Institut de Formation et d'Innovation.
+              Startup tech de formation et d'innovation.
             </p>
             <div className="mt-6 flex items-center gap-2">
               <div className="h-1.5 w-12 bg-ibms-blue rounded-full" />

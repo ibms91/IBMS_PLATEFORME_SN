@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/ui/Reveal';
-import { IBMSRobot } from '@/components/3d/IBMSRobot';
+import { RentreeBlock } from '@/components/ui/RentreeBlock';
+import { SafeRobot } from '@/components/3d/SafeRobot';
 // Chatbot temporairement désactivé :
 // import { IBMSChatbot } from '@/components/sections/IBMSChatbot';
 
@@ -18,7 +19,7 @@ export function Hero() {
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-gradient-navy pt-[9.5rem] pb-16 sm:pt-[9.75rem] md:pt-[10.75rem] md:pb-20"
+      className="relative overflow-hidden bg-gradient-navy pt-[10.75rem] pb-16 sm:pt-[11.5rem] md:pt-[12.5rem] md:pb-20"
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -44,6 +45,10 @@ export function Hero() {
                   Thiès / Sénégal
                 </span>
               </div>
+            </Reveal>
+
+            <Reveal delay={50}>
+              <RentreeBlock variant="dark" className="mb-8 max-w-3xl" />
             </Reveal>
 
             <Reveal delay={100}>
@@ -110,7 +115,7 @@ export function Hero() {
           <div className="col-span-12 lg:col-span-4">
             <Reveal delay={200}>
               <div className="mx-auto min-h-[400px] max-w-[520px] md:min-h-[520px]">
-                <IBMSRobot />
+                <SafeRobot />
               </div>
             </Reveal>
           </div>

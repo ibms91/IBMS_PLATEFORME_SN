@@ -2,7 +2,8 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowRight, ArrowLeft, Clock, Monitor, Signal, Check } from 'lucide-react';
-import { formationDetails, formations } from '@/data/site';
+import { formationDetails, formations, PAIEMENT_2027, COACH_2027 } from '@/data/site';
+import { INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
 
 export function FormationDetailPage() {
   const { id } = useParams();
@@ -11,7 +12,6 @@ export function FormationDetailPage() {
   if (!formation) return <Navigate to="/formations" replace />;
 
   const detail = formationDetails.find((item) => item.formationNum === formation.num);
-  if (!detail) return <Navigate to="/formations" replace />;
 
   const related = formations.filter((f) => f.num !== formation.num).slice(0, 3);
 
@@ -31,6 +31,7 @@ export function FormationDetailPage() {
                   <img src={formation.image} alt={formation.title} className="h-72 w-full object-cover md:h-96" />
                 </div>
               </Reveal>
+              {detail && (<>
               <Reveal delay={100}>
                 <h2 className="mb-6 text-2xl font-extrabold text-ibms-ink">Programme de la formation</h2>
               </Reveal>
@@ -52,12 +53,15 @@ export function FormationDetailPage() {
                   <div><h2 className="mb-4 text-xl font-extrabold text-ibms-ink">Objectifs</h2><ul className="space-y-2">{detail.objectives.map((item) => <li key={item} className="flex gap-2 text-sm text-ibms-slate"><Check className="mt-0.5 h-4 w-4 shrink-0 text-ibms-blue" />{item}</li>)}</ul></div>
                   <div><h2 className="mb-4 text-xl font-extrabold text-ibms-ink">Compétences acquises</h2><ul className="space-y-2">{detail.skills.map((item) => <li key={item} className="flex gap-2 text-sm text-ibms-slate"><Check className="mt-0.5 h-4 w-4 shrink-0 text-ibms-blue" />{item}</li>)}</ul></div>
                 </div>
+                </Reveal>
+              </>)}
+              <Reveal delay={300}>
                 <div className="mt-10 grid gap-6 md:grid-cols-3">
-                  <div><h3 className="mb-3 font-bold text-ibms-ink">Prérequis</h3><p className="text-sm leading-relaxed text-ibms-slate">{detail.prerequisites.join(' · ')}</p></div>
-                  <div><h3 className="mb-3 font-bold text-ibms-ink">Public</h3><p className="text-sm leading-relaxed text-ibms-slate">{detail.audience.join(' · ')}</p></div>
-                  <div><h3 className="mb-3 font-bold text-ibms-ink">Débouchés</h3><p className="text-sm leading-relaxed text-ibms-slate">{detail.careers.join(' · ')}</p></div>
+                  {detail && <div><h3 className="mb-3 font-bold text-ibms-ink">Prérequis</h3><p className="text-sm leading-relaxed text-ibms-slate">{detail.prerequisites.join(' · ')}</p></div>}
+                  {detail && <div><h3 className="mb-3 font-bold text-ibms-ink">Public</h3><p className="text-sm leading-relaxed text-ibms-slate">{detail.audience.join(' · ')}</p></div>}
+                  <div><h3 className="mb-3 font-bold text-ibms-ink">Débouchés</h3><p className="text-sm leading-relaxed text-ibms-slate">{formation.careers.join(' · ')}</p></div>
                 </div>
-                <div className="mt-10"><h2 className="mb-4 text-xl font-extrabold text-ibms-ink">Questions fréquentes</h2><div className="space-y-4">{detail.faq.map((item) => <div key={item.question} className="border-t border-ibms-veil pt-4"><h3 className="font-bold text-ibms-ink">{item.question}</h3><p className="mt-1 text-sm leading-relaxed text-ibms-slate">{item.answer}</p></div>)}</div></div>
+                {detail && <div className="mt-10"><h2 className="mb-4 text-xl font-extrabold text-ibms-ink">Questions fréquentes</h2><div className="space-y-4">{detail.faq.map((item) => <div key={item.question} className="border-t border-ibms-veil pt-4"><h3 className="font-bold text-ibms-ink">{item.question}</h3><p className="mt-1 text-sm leading-relaxed text-ibms-slate">{item.answer}</p></div>)}</div></div>}
               </Reveal>
               <Reveal delay={300}>
                 <div className="mt-8">
@@ -74,15 +78,17 @@ export function FormationDetailPage() {
                 <div className="sticky top-28 border border-ibms-veil bg-ibms-cream p-6">
                   <h3 className="mb-5 text-lg font-extrabold text-ibms-ink">Informations clés</h3>
                   <ul className="space-y-4">
-                    <li className="flex items-center gap-3"><Signal className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Niveau</div><div className="text-sm font-semibold text-ibms-ink">{formation.level}</div></div></li>
+                    <li className="flex items-center gap-3"><Signal className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Tarif</div><div className="text-sm font-extrabold text-[#ff6a00]">{formation.price}</div></div></li>
                     <li className="flex items-center gap-3"><Clock className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Durée</div><div className="text-sm font-semibold text-ibms-ink">{formation.duration}</div></div></li>
                     <li className="flex items-center gap-3"><Monitor className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Format</div><div className="text-sm font-semibold text-ibms-ink">{formation.format}</div></div></li>
-                    <li className="flex items-center gap-3"><Check className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Certification</div><div className="text-sm font-semibold text-ibms-ink">Incluse</div></div></li>
+                    <li className="flex items-center gap-3"><Check className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Attestation</div><div className="text-sm font-semibold text-ibms-ink">Remise à la fin de la formation</div></div></li>
                   </ul>
-                  <Link to="/contact" className="btn-primary mt-6 w-full justify-center">
+                  <p className="mt-5 text-sm font-semibold text-ibms-ink">{PAIEMENT_2027}.</p>
+                  <p className="mt-2 text-sm text-ibms-slate">{COACH_2027}</p>
+                  <a href={INSCRIPTION_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full justify-center">
                     S'inscrire
                     <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </a>
                   <Link to="/formations" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-ibms-slate transition-colors hover:text-ibms-blue">
                     <ArrowLeft className="h-4 w-4" />
                     Retour aux formations

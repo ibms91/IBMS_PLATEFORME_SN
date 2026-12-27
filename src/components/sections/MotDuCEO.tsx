@@ -5,9 +5,9 @@
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
             <img
-              src="/assets/images/equipe/ndiaye.jpeg"
+              src="/assets/images/equipe/ndiaye-ceo.jpeg"
               alt="Mohamed Ndiaye, CEO d'IBMS"
-              className="w-full max-w-md mx-auto h-[480px] object-cover rounded-2xl shadow-xl"
+              className="w-full max-w-md mx-auto h-[480px] object-cover object-top rounded-2xl shadow-xl"
             />
           </div>
 

@@ -2,8 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Menu, X, Plus, ArrowRight, Search } from 'lucide-react';
-
-const INSCRIPTION_URL = 'https://tally.so/r/Nq0240';
+import { INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
 import { Logo } from '@/components/ui/Logo';
 import { useScrolled } from '@/hooks/useAnimations';
 import { navItems, type NavItem } from '@/data/site';
@@ -57,23 +56,24 @@ export function Header() {
       >
         {/* Bandeau rentrée : inscription Tally */}
         <div className="bg-gradient-to-r from-ibms-navy via-ibms-blue to-ibms-navy text-white">
-          <div className="container-ibms flex items-center justify-center gap-3 py-2 text-xs sm:text-sm">
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ibms-cyan opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ibms-cyan" />
+          <div className="container-ibms flex items-center justify-center gap-3 py-2.5 sm:gap-5 sm:py-3">
+            <span className="hidden shrink-0 rounded-full bg-[#ff6a00] px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-white sm:inline-flex">
+              Rentrée 2027
             </span>
-            <span className="font-medium">
-              <span className="sm:hidden">Rentrée le 18 janvier 2027</span>
-              <span className="hidden sm:inline">Rentrée le 18 janvier 2027 · Inscriptions ouvertes</span>
+            <span className="text-base font-extrabold leading-tight sm:text-xl">
+              <span className="sm:hidden">Rentrée : 18 janv. 2027</span>
+              <span className="hidden sm:inline">
+                Rentrée le <span className="text-[#ff8a33]">18 janvier 2027</span> · Inscriptions ouvertes
+              </span>
             </span>
             <a
               href={INSCRIPTION_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ibms-cyan px-3 py-1 text-xs font-bold text-ibms-navy transition-all duration-300 hover:bg-white sm:text-sm"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ff6a00] px-5 py-2 text-base font-extrabold text-white shadow-lg shadow-black/30 ring-2 ring-white/30 transition-all duration-300 hover:scale-105 hover:bg-[#ff7d1f] sm:px-7 sm:py-2.5 sm:text-lg"
             >
               Je m'inscris
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+              <ArrowRight className="h-5 w-5" strokeWidth={2.5} />
             </a>
           </div>
         </div>
