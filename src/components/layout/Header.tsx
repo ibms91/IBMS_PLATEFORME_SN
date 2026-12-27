@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Menu, X, Plus, ArrowRight, Search } from 'lucide-react';
+
+const INSCRIPTION_URL = 'https://tally.so/r/Nq0240';
 import { Logo } from '@/components/ui/Logo';
 import { useScrolled } from '@/hooks/useAnimations';
 import { navItems, type NavItem } from '@/data/site';
@@ -53,6 +55,28 @@ export function Header() {
         }`}
         onMouseLeave={handleMouseLeave}
       >
+        {/* Bandeau rentrée : inscription Tally */}
+        <div className="bg-gradient-to-r from-ibms-navy via-ibms-blue to-ibms-navy text-white">
+          <div className="container-ibms flex items-center justify-center gap-3 py-2 text-xs sm:text-sm">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ibms-cyan opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ibms-cyan" />
+            </span>
+            <span className="font-medium">
+              <span className="sm:hidden">Rentrée le 18 janvier 2027</span>
+              <span className="hidden sm:inline">Rentrée le 18 janvier 2027 · Inscriptions ouvertes</span>
+            </span>
+            <a
+              href={INSCRIPTION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ibms-cyan px-3 py-1 text-xs font-bold text-ibms-navy transition-all duration-300 hover:bg-white sm:text-sm"
+            >
+              Je m'inscris
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+            </a>
+          </div>
+        </div>
         <div className={`container-ibms transition-all duration-300 ease-ibms ${scrolled ? 'py-2.5' : 'py-4'}`}>
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center shrink-0" aria-label="IBMS — Accueil">

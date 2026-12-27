@@ -18,7 +18,7 @@ export function Hero() {
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-gradient-navy pt-28 pb-16 md:pt-32 md:pb-20"
+      className="relative overflow-hidden bg-gradient-navy pt-[9.5rem] pb-16 sm:pt-[9.75rem] md:pt-[10.75rem] md:pb-20"
     >
       <div
         className="pointer-events-none absolute inset-0"

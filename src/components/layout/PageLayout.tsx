@@ -17,7 +17,7 @@ export function PageLayout({ num, label, title, intro, children }: PageLayoutPro
   }, []);
 
   return (
-    <div className="pt-20">
+    <div className="pt-[7.5rem] sm:pt-[7.75rem]">
       <section className="relative overflow-hidden bg-gradient-navy py-16 text-white md:py-24">
         <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/30" />
