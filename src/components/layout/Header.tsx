@@ -149,7 +149,7 @@ export function Header() {
                 href="https://form.jotform.com/261413065241042"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-ibms-blueLight px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#ff6a00] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
               >
                 Choisir une formation
               </a>
@@ -190,7 +190,7 @@ export function Header() {
             href="https://form.jotform.com/261413065241042"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center rounded-xl bg-ibms-blueLight px-4 py-3 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
+            className="w-full inline-flex items-center justify-center rounded-xl bg-[#ff6a00] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
             onClick={() => setMobileOpen(false)}
           >
             Choisir une formation
