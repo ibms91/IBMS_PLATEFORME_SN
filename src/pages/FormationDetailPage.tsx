@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
+import { FormatBadge } from '@/components/ui/FormatBadge';
 import { ArrowRight, ArrowLeft, Clock, Monitor, Signal, Check } from 'lucide-react';
 import { formationDetails, formations, PAIEMENT_2027, COACH_2027 } from '@/data/site';
 import { INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
@@ -80,7 +81,7 @@ export function FormationDetailPage() {
                   <ul className="space-y-4">
                     <li className="flex items-center gap-3"><Signal className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Tarif</div><div className="text-sm font-extrabold text-ibms-blue">{formation.price}</div></div></li>
                     <li className="flex items-center gap-3"><Clock className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Durée</div><div className="text-sm font-semibold text-ibms-ink">{formation.duration}</div></div></li>
-                    <li className="flex items-center gap-3"><Monitor className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Format</div><div className="text-sm font-semibold text-ibms-ink">{formation.format}</div></div></li>
+                    <li className="flex items-center gap-3"><Monitor className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Format</div><FormatBadge className="mt-1" /></div></li>
                     <li className="flex items-center gap-3"><Check className="h-5 w-5 text-ibms-blue" /><div><div className="label text-ibms-slate">Attestation</div><div className="text-sm font-semibold text-ibms-ink">Remise à la fin de la formation</div></div></li>
                   </ul>
                   <p className="mt-5 text-sm font-semibold text-ibms-ink">{PAIEMENT_2027}.</p>

@@ -5,14 +5,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
-  Monitor,
   Search,
-  Signal,
-  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
+import { FormatBadge } from '@/components/ui/FormatBadge';
 import { RentreeBlock, INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
 import { formations, trainingProjects, PAIEMENT_2027, COACH_2027 } from '@/data/site';
 
@@ -133,10 +131,7 @@ export function FormationsPage() {
                           {f.duration}
                         </span>
 
-                        <span className="flex items-center gap-1">
-                          <Monitor className="h-3.5 w-3.5" />
-                          {f.format}
-                        </span>
+                        <FormatBadge />
                       </div>
 
                       <p className="mt-4 text-sm font-extrabold text-ibms-blue">{f.price}</p>

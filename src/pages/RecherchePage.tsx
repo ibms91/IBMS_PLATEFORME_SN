@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
-import { articles, formations, guides, projects, services } from '@/data/site';
+import { articlePath, articles, formations, guides, projects, services } from '@/data/site';
 
 type SearchResult = {
   type: string;
@@ -20,7 +20,7 @@ export function RecherchePage() {
     ...formations.map((f) => ({ type: 'Formation', title: f.title, desc: f.desc, path: `/formations/${f.num}`, category: f.category })),
     ...services.map((s) => ({ type: 'Service', title: s.title, desc: s.desc, path: `/services/${s.num}`, category: 'Service' })),
     ...projects.map((p) => ({ type: 'Projet', title: p.title, desc: p.desc, path: `/projets/${p.num}`, category: p.category })),
-    ...articles.map((a) => ({ type: 'Article', title: a.title, desc: a.excerpt, path: `/blog/${a.num}`, category: a.category })),
+    ...articles.map((a) => ({ type: 'Article', title: a.title, desc: a.excerpt, path: articlePath(a), category: a.category })),
     ...guides.map((g) => ({ type: 'Guide', title: g.title, desc: g.desc, path: `/guides/${g.num}`, category: g.category })),
   ], []);
 

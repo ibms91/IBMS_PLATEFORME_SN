@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowRight } from 'lucide-react';
-import { articles } from '@/data/site';
+import { articlePath, articles } from '@/data/site';
 
 export function BlogPage() {
   const [main, ...rest] = articles;
@@ -17,7 +17,7 @@ export function BlogPage() {
       <section className="section-pad bg-white">
         <div className="container-ibms">
           <Reveal>
-            <Link to={`/blog/${main.num}`} className="group mb-8 block overflow-hidden rounded-3xl border border-ibms-veil bg-white transition-all duration-500 ease-ibms hover:shadow-xl hover:shadow-ibms-blue/5">
+            <Link to={articlePath(main)} className="group mb-8 block overflow-hidden rounded-3xl border border-ibms-veil bg-white transition-all duration-500 ease-ibms hover:shadow-xl hover:shadow-ibms-blue/5">
               <div className="grid grid-cols-12 gap-0">
                 <div className="relative col-span-12 h-64 overflow-hidden md:col-span-5 md:h-auto">
                   <img src={main.image} alt={main.title} className="h-full w-full object-cover transition-transform duration-700 ease-ibms group-hover:scale-105" loading="lazy" />
@@ -44,7 +44,7 @@ export function BlogPage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((a, idx) => (
               <Reveal key={a.num} delay={idx * 80}>
-                <Link to={`/blog/${a.num}`} className="card group block h-full">
+                <Link to={articlePath(a)} className="card group block h-full">
                   <div className="mb-3 flex items-center gap-3">
                     <span className="label text-ibms-slate">{a.num}</span>
                     <span className="rounded-lg bg-ibms-blue/10 px-3 py-1 text-xs font-semibold text-ibms-blue">{a.category}</span>
