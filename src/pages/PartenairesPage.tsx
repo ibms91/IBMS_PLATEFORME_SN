@@ -1,25 +1,17 @@
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
+import { PartnersMarquee } from '@/components/ui/PartnersMarquee';
 import { ArrowLink } from '@/components/ui/ArrowLink';
-import { partners, supportReasons } from '@/data/site';
+import { supportReasons } from '@/data/site';
 
 export function PartenairesPage() {
-  const marquee = [...partners, ...partners];
   return (
     <PageLayout num="09" label="Partenaires" title={<>Ils nous <span className="text-ibms-cyan">font confiance.</span></>} intro="Organisations publiques, incubateurs, universités, entreprises technologiques et jeunes entreprises qui soutiennent l’écosystème IBMS.">
       <section className="section-pad bg-white overflow-hidden">
         <div className="container-ibms mb-10">
           <Reveal><div className="flex items-center gap-3"><span className="label text-ibms-blue">Nos partenaires</span><span className="h-px w-12 bg-ibms-blue" /></div></Reveal>
         </div>
-        <div className="relative">
-          <div className="flex gap-4 animate-marquee whitespace-nowrap will-change-transform hover:[animation-play-state:paused]">
-            {marquee.map((partner, idx) => (
-              <div key={`${partner.name}-${idx}`} className="flex aspect-[3/2] min-w-[260px] items-center justify-center rounded-2xl border border-ibms-veil bg-ibms-cream px-8 transition-colors duration-300 hover:border-ibms-blue/30">
-                <img src={partner.image} alt={partner.name} className="max-h-16 w-auto max-w-[80%] object-contain" />
-              </div>
-            ))}
-          </div>
-        </div>
+        <PartnersMarquee />
       </section>
 
       <section className="section-pad bg-ibms-cream">
