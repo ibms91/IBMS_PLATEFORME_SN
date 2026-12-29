@@ -4,6 +4,34 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLeft, ArrowRight, Calendar, Clock, User } from 'lucide-react';
 import { articlePath, articles } from '@/data/site';
 
+// « ## » : intertitre, « > » : phrase forte, « ![texte](adresse) » : image, « 1. » : étape.
+function Block({ text, lead }: { text: string; lead: boolean }) {
+  const image = text.match(/^!\[(.*?)\]\((.*)\)$/);
+  if (image) {
+    return (
+      <figure className="py-4">
+        <img src={image[2]} alt={image[1]} loading="lazy" className="aspect-[3/2] w-full rounded-3xl object-cover" />
+      </figure>
+    );
+  }
+  const step = text.match(/^(\d)\. (.*)$/);
+  if (step) {
+    return (
+      <div className="flex gap-4 rounded-2xl bg-ibms-cream p-5">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ibms-blue text-lg font-extrabold text-white">{step[1]}</span>
+        <p className="text-lg leading-relaxed text-ibms-slateDark">{step[2]}</p>
+      </div>
+    );
+  }
+  if (text.startsWith('## ')) return <h2 className="pt-6 text-2xl font-extrabold text-ibms-ink md:text-3xl">{text.slice(3)}</h2>;
+  if (text.startsWith('> ')) {
+    return <blockquote className="my-4 rounded-3xl bg-ibms-blue px-7 py-8 text-2xl font-extrabold leading-snug text-white md:text-3xl">{text.slice(2)}</blockquote>;
+  }
+  if (/^Sources? : /.test(text)) return <p className="pt-4 text-sm leading-relaxed text-ibms-slate">{text}</p>;
+  if (lead) return <p className="text-2xl font-bold leading-snug text-ibms-ink">{text}</p>;
+  return <p className="text-lg leading-relaxed text-ibms-slateDark">{text}</p>;
+}
+
 export function ArticleDetailPage() {
   const { id } = useParams();
   const article = articles.find((a) => a.slug === id || a.num === id);
@@ -37,16 +65,18 @@ export function ArticleDetailPage() {
             </Reveal>
             <div className="space-y-6">
               {article.content.map((para, idx) => (
-                <Reveal key={idx} delay={idx * 60}>
-                  {para.startsWith('## ') ? (
-                    <h2 className="pt-4 text-2xl font-extrabold text-ibms-ink">{para.slice(3)}</h2>
-                  ) : (
-                    <p className={para.startsWith('Sources : ') ? 'text-sm leading-relaxed text-ibms-slate' : 'text-lg leading-relaxed text-ibms-slateDark'}>{para}</p>
-                  )}
+                <Reveal key={idx}>
+                  <Block text={para} lead={idx === 0} />
                 </Reveal>
               ))}
             </div>
-            <Reveal delay={200}>
+            <Reveal>
+              <Link to="/formations" className="mt-10 inline-flex items-center gap-2 rounded-xl bg-ibms-blue px-6 py-4 font-bold text-white transition-opacity hover:opacity-90">
+                Voir les formations IBMS
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Reveal>
+            <Reveal>
               <div className="mt-12 border-t border-ibms-veil pt-6">
                 <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-ibms-slate transition-colors hover:text-ibms-blue">
                   <ArrowLeft className="h-4 w-4" />
