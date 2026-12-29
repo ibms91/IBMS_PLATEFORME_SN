@@ -89,11 +89,15 @@ export const navItems: NavItem[] = [
     ],
   },
   {
-    label: 'Ressources',
+    label: 'Blog',
     href: '/blog',
+  },
+  {
+    label: 'Ressources',
+    href: '/guides',
     children: [
-      { label: 'Guides', num: '02', desc: 'Ressources pédagogiques détaillées.', path: '/guides' },
-      { label: 'Événements', num: '03', desc: 'Formations, ateliers et conférences.', path: '/evenements' },
+      { label: 'Guides', num: '01', desc: 'Ressources pédagogiques détaillées.', path: '/guides' },
+      { label: 'Événements', num: '02', desc: 'Formations, ateliers et conférences.', path: '/evenements' },
     ],
   },
   {
@@ -116,7 +120,7 @@ export type Formation = {
   careers: string[];
 };
 
-const FORMAT_2027 = 'Présentiel ou en ligne';
+const FORMAT_2027 = 'Présentiel, option en ligne';
 const LEVEL_2027 = 'Tous niveaux';
 
 export const PAIEMENT_2027 = 'Paiement en 3 tranches, dont 50 % à l\'inscription';
@@ -668,6 +672,7 @@ export const events: EventItem[] = [
 
 export type Article = {
   num: string;
+  slug?: string;
   category: string;
   date: string;
   readTime: string;
@@ -678,7 +683,28 @@ export type Article = {
   content: string[];
 };
 
+export const articlePath = (article: Article) => `/blog/${article.slug ?? article.num}`;
+
 export const articles: Article[] = [
+  { num: '04', slug: 'et-si-lia-nous-rendait-plus-humains', category: 'Intelligence artificielle', date: '29 déc. 2026', readTime: '4 min', title: "Et si l'IA nous rendait plus humains ?", author: 'Équipe IBMS', excerpt: "L'IA fait peur, et c'est normal. Mais elle nous pose aussi une belle question : qui sommes-nous, en dehors de notre travail ?", image: '/assets/images/blog-ia-plus-humains.jpg', content: [
+    "« L'intelligence artificielle va prendre nos emplois. » On entend cette phrase partout, au bureau, en famille, sur WhatsApp. Cette peur est normale. Chaque grande invention a bousculé des métiers et des habitudes. Mais si l'on ne regarde que la peur, on passe à côté d'une question plus intéressante : que ferons-nous du temps que les machines peuvent nous rendre ?",
+    "## « Tu fais quoi dans la vie ? »",
+    "C'est souvent la première question que l'on pose à quelqu'un. Et l'on répond par un métier : commerçante, enseignant, comptable. Nous nous définissons par notre travail, comme si le reste comptait moins. Pourtant, nous sommes aussi des parents, des amis, des voisins, des gens qui créent, qui aident et qui transmettent.",
+    "Si l'IA prend en charge une partie de nos tâches, elle nous oblige à répondre autrement : qui es-tu, vraiment ?",
+    "## Du temps pour ce qui compte",
+    "Imaginons une commerçante qui n'écrit plus dix fois la même réponse à ses clients, un enseignant qui prépare ses exercices plus vite, une petite entreprise qui ne passe plus ses soirées sur les factures. Le temps gagné peut aller à l'écoute d'un client, à un élève en difficulté, à la famille.",
+    "Rien de tout cela n'est automatique. Si ce temps finit devant un écran, l'IA ne nous rendra pas plus humains. C'est à nous de choisir ce que nous en faisons.",
+    "## La vraie question : qui en profite ?",
+    "En 1930, l'économiste John Maynard Keynes imaginait qu'un siècle plus tard, quinze heures de travail par semaine pourraient suffire. La richesse produite a bien augmenté, mais nous travaillons toujours beaucoup plus que cela. Produire davantage ne suffit donc pas : encore faut-il que chacun en profite.",
+    "Demain, des machines pourraient fabriquer une grande partie de ce dont nous avons besoin. Si ces machines appartiennent à quelques-uns, beaucoup risquent de se retrouver sans revenu et sans place. Si leurs bénéfices sont partagés, elles peuvent nous libérer. Ce n'est pas une question de technologie. C'est un choix de société.",
+    "## Et si la machine nous dépassait ?",
+    "Certains parlent de « singularité » : le jour où l'IA dépasserait l'intelligence humaine et continuerait à s'améliorer seule. Personne ne sait si ce jour viendra. Dans une enquête menée fin 2023 auprès de 2 778 chercheurs en IA, l'estimation d'ensemble donnait une chance sur deux que des machines fassent mieux que nous dans toutes les tâches d'ici 2047. Les avis restent très partagés, mais l'hypothèse est prise au sérieux.",
+    "Le feu cuit le repas, il peut aussi brûler la maison. Plus une machine est puissante, plus il faut se demander qui la contrôle, et selon quelles valeurs. Décider de ce qui est juste, protéger les plus fragiles, garder la main : voilà un travail profondément humain, et peut-être le plus important de tous.",
+    "## Le futur ne se subit pas, il s'apprend",
+    "L'IA ne nous rendra pas plus humains toute seule. Elle nous donne une occasion de le devenir, à condition de la comprendre. Celui qui sait s'en servir peut en tirer du temps, des idées et de nouvelles opportunités. Celui qui la découvre trop tard risque de laisser les autres décider pour lui.",
+    "Alors, commençons maintenant. Posons des questions, essayons, apprenons ensemble. Et faisons de cette technologie quelque chose de beau.",
+    "Sources : J. M. Keynes, « Economic Possibilities for our Grandchildren », 1930 ; K. Grace et al., « Thousands of AI Authors on the Future of AI », 2024."
+  ] },
   { num: '01', category: 'Innovation', date: '10 oct. 2025', readTime: '5 min', title: "L'IA au service de l'éducation africaine", author: 'Équipe IBMS', excerpt: "Comment l'intelligence artificielle transforme l'accès à l'éducation et à la formation sur le continent.", image: 'https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
     "L'intelligence artificielle est en train de redéfinir l'accès à l'éducation en Afrique. Des plateformes adaptatives aux assistants virtuels, les technologies d'IA ouvrent de nouvelles perspectives pour les apprenants et les formateurs.",
     "Chez IBMS, nous intégrons progressivement ces outils dans nos parcours de formation. L'objectif n'est pas de remplacer l'humain, mais de libérer du temps pour le mentorat, le coaching et les projets concrets.",
@@ -779,7 +805,7 @@ export type FAQItem = {
 export const faqItems: FAQItem[] = [
   { question: "Quels sont les prérequis pour s'inscrire à une formation ?", answer: "Les prérequis varient selon la formation. Certaines sont accessibles aux débutants, d'autres nécessitent des bases techniques. Chaque page de formation détaille les prérequis." },
   { question: "Les formations sont-elles certifiantes ?", answer: "Oui, les formations IBMS délivrent une certification reconnue à l'issue du parcours, après validation des projets pratiques." },
-  { question: "Quels sont les formats disponibles ?", answer: "IBMS propose trois formats : présentiel, hybride et en ligne. Le format dépend de la formation choisie." },
+  { question: "Quels sont les formats disponibles ?", answer: "Nos formations se déroulent en présentiel, à Dakar et à Thiès, avec une option en ligne." },
   { question: "Comment se déroule l'inscription ?", answer: "L'inscription se fait au moyen du formulaire en ligne sur la page de la formation concernée. Notre équipe vous répond sous 48 heures." },
   { question: "Proposez-vous un accompagnement après la formation ?", answer: "Oui, IBMS assure un suivi post-formation incluant le mentorat, le coaching et l'aide à l'insertion professionnelle." },
   { question: "IBMS travaille-t-il avec les entreprises ?", answer: "Oui, IBMS propose des programmes sur mesure pour les entreprises : formation des équipes, transformation digitale, conseil." },

@@ -16,6 +16,7 @@ import { WhySupport } from '@/components/sections/WhySupport';
 import { Team } from '@/components/sections/Team';
 import { Partners } from '@/components/sections/Partners';
 import { Newsletter } from '@/components/sections/Newsletter';
+import { Resources } from '@/components/sections/Resources';
 import { Contact } from '@/components/sections/Contact';
 
 import { AProposPage } from '@/pages/AProposPage';
@@ -27,6 +28,8 @@ import { FormationDetailPage } from '@/pages/FormationDetailPage';
 import { ServicesPage } from '@/pages/ServicesPage';
 import { ServiceDetailPage } from '@/pages/ServiceDetailPage';
 import { ProjetsPage } from '@/pages/ProjetsPage';
+import { BlogPage } from '@/pages/BlogPage';
+import { ArticleDetailPage } from '@/pages/ArticleDetailPage';
 import { GuidesPage } from '@/pages/GuidesPage';
 import { GuideDetailPage } from '@/pages/GuideDetailPage';
 import { EquipePage } from '@/pages/EquipePage';
@@ -46,11 +49,11 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <Formations />
       <Vision />
       <MotDuCEO />
       <Mission />
       <KeyFigures />
-      <Formations />
       <Services />
       <Projects />
       <Events />
@@ -58,6 +61,7 @@ function HomePage() {
       <WhySupport />
       <Team />
       <Partners />
+      <Resources />
       <Newsletter />
       <Contact />
     </>
@@ -82,6 +86,8 @@ function App() {
           <Route path="/services/:id" element={<ServiceDetailPage />} />
           <Route path="/projets" element={<ProjetsPage />} />
           <Route path="/projets/:id" element={<ProjetDetailPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:id" element={<ArticleDetailPage />} />
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:id" element={<GuideDetailPage />} />
           <Route path="/equipe" element={<EquipePage />} />

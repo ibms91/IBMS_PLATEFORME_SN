@@ -2,18 +2,19 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLeft, ArrowRight, Calendar, Clock, User } from 'lucide-react';
-import { articles } from '@/data/site';
+import { articlePath, articles } from '@/data/site';
 
 export function ArticleDetailPage() {
   const { id } = useParams();
-  const article = articles.find((a) => a.num === id);
+  const article = articles.find((a) => a.slug === id || a.num === id);
 
   if (!article) return <Navigate to="/blog" replace />;
 
-  const others = articles.filter((a) => a.num !== id);
+  const others = articles.filter((a) => a.num !== article.num);
 
   return (
     <PageLayout
+      key={article.num}
       num={article.num}
       label={`Blog / ${article.category}`}
       title={article.title}
@@ -37,7 +38,11 @@ export function ArticleDetailPage() {
             <div className="space-y-6">
               {article.content.map((para, idx) => (
                 <Reveal key={idx} delay={idx * 60}>
-                  <p className="text-lg leading-relaxed text-ibms-slateDark">{para}</p>
+                  {para.startsWith('## ') ? (
+                    <h2 className="pt-4 text-2xl font-extrabold text-ibms-ink">{para.slice(3)}</h2>
+                  ) : (
+                    <p className={para.startsWith('Sources : ') ? 'text-sm leading-relaxed text-ibms-slate' : 'text-lg leading-relaxed text-ibms-slateDark'}>{para}</p>
+                  )}
                 </Reveal>
               ))}
             </div>
@@ -62,7 +67,7 @@ export function ArticleDetailPage() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {others.map((a, idx) => (
                 <Reveal key={a.num} delay={idx * 80}>
-                  <Link to={`/blog/${a.num}`} className="card group block h-full">
+                  <Link to={articlePath(a)} className="card group block h-full">
                     <div className="mb-3 flex items-center gap-3">
                       <span className="label text-ibms-slate">{a.num}</span>
                       <span className="rounded-lg bg-ibms-blue/10 px-3 py-1 text-xs font-semibold text-ibms-blue">{a.category}</span>

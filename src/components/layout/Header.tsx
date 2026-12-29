@@ -84,7 +84,7 @@ export function Header() {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-0" aria-label="Navigation principale">
+            <nav className="hidden xl:flex items-center gap-0" aria-label="Navigation principale">
               {navItems.map((item: NavItem) => (
                 <div
                   key={item.label}
@@ -93,7 +93,7 @@ export function Header() {
                 >
                   <Link
                     to={item.href}
-                    className={`nav-link flex items-center gap-1 px-2 py-2 rounded-lg transition-all duration-300 ${
+                    className={`nav-link flex items-center gap-1 whitespace-nowrap px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm rounded-lg transition-all duration-300 ${
                       openMenu === item.label ? 'text-ibms-blue bg-ibms-light/50' : ''
                     }`}
                   >
@@ -140,7 +140,7 @@ export function Header() {
               ))}
             </nav>
 
-            <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <div className="hidden xl:flex items-center gap-2 shrink-0">
               <Link to="/recherche" className="p-2 text-ibms-ink/70 transition-colors hover:text-ibms-blue" aria-label="Rechercher">
                 <Search className="h-5 w-5" strokeWidth={2} />
               </Link>
@@ -149,7 +149,7 @@ export function Header() {
                 href="https://form.jotform.com/261413065241042"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#ff6a00] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#ff6a00] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
               >
                 Choisir une formation
               </a>
@@ -161,7 +161,7 @@ export function Header() {
 
             {/* Mobile toggle */}
             <button
-              className="lg:hidden p-2 -mr-2 text-ibms-ink"
+              className="xl:hidden p-2 -mr-2 text-ibms-ink"
               onClick={() => setMobileOpen(true)}
               aria-label="Ouvrir le menu"
             >
@@ -173,7 +173,7 @@ export function Header() {
 
       {/* Mobile menu overlay */}
       <div
-        className={`fixed inset-0 z-[60] lg:hidden bg-white transition-all duration-400 ease-ibms ${
+        className={`fixed inset-0 z-[60] xl:hidden bg-white transition-all duration-400 ease-ibms ${
           mobileOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
         aria-hidden={!mobileOpen}
