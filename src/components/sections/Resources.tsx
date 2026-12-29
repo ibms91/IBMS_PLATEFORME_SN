@@ -2,7 +2,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLink } from '@/components/ui/ArrowLink';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { articles } from '@/data/site';
+import { articlePath, articles } from '@/data/site';
 
 export function Resources() {
   const [main, ...rest] = articles;
@@ -29,7 +29,7 @@ export function Resources() {
 
         {/* Main article */}
         <Reveal>
-          <Link to={`/blog/${main.num}`} className="group block rounded-3xl overflow-hidden bg-white border border-ibms-veil transition-all duration-500 ease-ibms hover:shadow-xl hover:shadow-ibms-blue/5 mb-6">
+          <Link to={articlePath(main)} className="group block rounded-3xl overflow-hidden bg-white border border-ibms-veil transition-all duration-500 ease-ibms hover:shadow-xl hover:shadow-ibms-blue/5 mb-6">
             <div className="grid grid-cols-12 gap-0">
               <div className="col-span-12 md:col-span-5 relative h-64 md:h-auto overflow-hidden">
                 <img src={main.image} alt="" className="w-full h-full object-cover transition-transform duration-700 ease-ibms group-hover:scale-105" loading="lazy" />
@@ -61,7 +61,7 @@ export function Resources() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {rest.map((a, idx) => (
             <Reveal key={a.num} delay={idx * 80}>
-              <Link to={`/blog/${a.num}`} className="group block card">
+              <Link to={articlePath(a)} className="group block card">
                 <div className="flex items-center gap-3 mb-3">
                   <span className="label text-ibms-slate">{a.num}</span>
                   <span className="text-xs font-semibold bg-ibms-blue/10 text-ibms-blue rounded-lg px-3 py-1">{a.category}</span>
