@@ -735,10 +735,10 @@ export const partners: Partner[] = [
   { name: 'ANPEJ', image: '/assets/images/anpej.png' },
   { name: 'Belgium', image: '/assets/images/belgium.png' },
   { name: 'CMC', image: '/assets/images/cmc.png' },
-  { name: 'Eclosioo', image: '/assets/images/eclosioo.png' },
-  { name: 'Plan', image: '/assets/images/plan.png' },
-  { name: 'Thiès', image: '/assets/images/thies.png' },
-  { name: 'YMCA', image: '/assets/images/ymca.jpeg' },
+  { name: 'Eclosio', image: '/assets/images/eclosioo.png' },
+  { name: 'Plan International', image: '/assets/images/plan.png' },
+  { name: 'Thiès en Marche', image: '/assets/images/thies.png' },
+  { name: 'YMCA Sénégal', image: '/assets/images/ymca.png' },
 ];
 
 export type Mission = {
