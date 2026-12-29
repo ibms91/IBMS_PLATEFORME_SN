@@ -29,7 +29,8 @@ const footerNav = [
   {
     title: 'Ressources',
     links: [
-{ label: 'Guides', path: '/guides' },
+      { label: 'Blog', path: '/blog' },
+      { label: 'Guides', path: '/guides' },
       { label: 'Événements', path: '/evenements' },
       { label: 'Partenaires', path: '/partenaires' },
       { label: 'FAQ', path: '/faq' },
