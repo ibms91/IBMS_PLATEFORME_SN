@@ -10,6 +10,6 @@
   <circle cx="40" cy="222" r="58" fill="#FFFFFF" opacity=".24"/>
   <g><rect x="68" y="94" width="204" height="81" rx="17" fill="#B85B18"/><rect x="88" y="108" width="48" height="31" rx="5" fill="#FFF4E6"/><rect x="146" y="108" width="48" height="31" rx="5" fill="#FFF4E6"/><rect x="204" y="108" width="47" height="31" rx="5" fill="#FFF4E6"/><circle cx="111" cy="178" r="17" fill="#6F3916"/><circle cx="229" cy="178" r="17" fill="#6F3916"/><circle cx="111" cy="178" r="7" fill="#FFF4E6"/><circle cx="229" cy="178" r="7" fill="#FFF4E6"/></g>
   <rect x="18" y="202" width="304" height="32" rx="10" fill="#FFFFFF" opacity=".88"/>
-  <text x="30" y="215" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.3" fill="#B85B18">MOBILITÉ & ORGANISATION</text>
+  <text x="30" y="215" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.3" fill="#B85B18">MOBILITÉ &amp; ORGANISATION</text>
   <text x="30" y="228" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#B85B18">JOJ Dakar Transport</text>
 </svg>
