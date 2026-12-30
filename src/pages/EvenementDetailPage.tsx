@@ -35,10 +35,13 @@ export function EvenementDetailPage() {
                 </div>
               </Reveal>
               <Reveal delay={200}>
-                <div className="mt-8">
-                  <Link to="/contact" className="btn-primary">
-                    Nous contacter à propos de cet événement
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <a href={event.cta.href} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    {event.cta.label}
                     <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <Link to="/contact" className="btn-secondary">
+                    Nous contacter à propos de cet événement
                   </Link>
                 </div>
               </Reveal>
@@ -51,7 +54,7 @@ export function EvenementDetailPage() {
                   <ul className="space-y-4">
                     <li className="flex items-center gap-3">
                       <Calendar className="h-5 w-5 text-ibms-blue" />
-                      <div><div className="label text-ibms-slate">Date</div><div className="text-sm font-semibold text-ibms-ink">{event.date} {event.month} 2025</div></div>
+                      <div><div className="label text-ibms-slate">Date</div><div className="text-sm font-semibold text-ibms-ink">{event.date} {event.month} {event.year}</div></div>
                     </li>
                     <li className="flex items-center gap-3">
                       <Clock className="h-5 w-5 text-ibms-blue" />

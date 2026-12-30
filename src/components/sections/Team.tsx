@@ -2,6 +2,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLink } from '@/components/ui/ArrowLink';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { JeuEquipe } from '@/components/sections/JeuEquipe';
 import { team } from '@/data/site';
 
 export function Team() {
@@ -65,6 +66,7 @@ export function Team() {
           ))}
         </div>
       </div>
+      <JeuEquipe />
     </section>
   );
 }

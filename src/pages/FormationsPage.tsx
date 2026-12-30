@@ -12,6 +12,7 @@ import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
 import { FormatBadge } from '@/components/ui/FormatBadge';
 import { RentreeBlock, INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
+import { JeuModules } from '@/components/sections/JeuModules';
 import { formations, trainingProjects, PAIEMENT_2027, COACH_2027 } from '@/data/site';
 
 export function FormationsPage() {
@@ -164,6 +165,8 @@ export function FormationsPage() {
           )}
         </div>
       </section>
+
+      <JeuModules />
 
       {/* Projets réalisés */}
       <section id="projets-realises" className="section-pad bg-ibms-cream">

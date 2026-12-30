@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowUpRight } from 'lucide-react';
+import { JeuEquipe } from '@/components/sections/JeuEquipe';
 import { team } from '@/data/site';
 
 export function EquipePage() {
@@ -52,6 +53,7 @@ export function EquipePage() {
             ))}
           </div>
         </div>
+        <JeuEquipe />
       </section>
     </PageLayout>
   );

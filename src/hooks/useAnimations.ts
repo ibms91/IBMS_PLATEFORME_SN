@@ -40,9 +40,10 @@ export function useCounter(target: number, duration = 1400): [React.RefObject<HT
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
           started.current = true;
-          const start = performance.now();
+          let start: number | undefined;
 
           const tick = (now: number) => {
+            start ??= now;
             const progress = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             setValue(Math.round(eased * target));

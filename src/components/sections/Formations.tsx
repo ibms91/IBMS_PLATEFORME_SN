@@ -21,13 +21,16 @@ export function Formations() {
         </div>
 
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {formations.map((formation) => (
-            <li key={formation.num}>
+          {formations.map((formation, index) => {
+            // Une formation seule sur la dernière ligne prend toute la largeur.
+            const wide = index === formations.length - 1 && formations.length % 12 === 1;
+            return (
+            <li key={formation.num} className={wide ? 'sm:col-span-2 lg:col-span-3 xl:col-span-4' : undefined}>
               <Link
                 to={`/formations/${formation.num}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ibms-veil bg-white transition-all duration-300 hover:border-ibms-blue/40 hover:shadow-lg"
+                className={`group flex h-full flex-col ${wide ? 'sm:flex-row' : ''} overflow-hidden rounded-2xl border border-ibms-veil bg-white transition-all duration-300 hover:border-ibms-blue/40 hover:shadow-lg`}
               >
-                <div className="h-44 overflow-hidden">
+                <div className={`h-44 overflow-hidden ${wide ? 'sm:h-auto sm:max-h-80 sm:w-2/5 sm:shrink-0' : ''}`}>
                   <img
                     src={formation.image}
                     alt=""
@@ -50,7 +53,8 @@ export function Formations() {
                 </div>
               </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

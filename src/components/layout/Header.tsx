@@ -93,14 +93,16 @@ export function Header() {
                 >
                   <Link
                     to={item.href}
-                    className={`nav-link flex items-center gap-1 whitespace-nowrap px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm rounded-lg transition-all duration-300 ${
+                    className={`nav-link flex items-center gap-1 px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm rounded-lg transition-all duration-300 ${
+                      item.label.length > 14 ? 'max-w-[8.5rem] leading-tight' : 'whitespace-nowrap'
+                    } ${
                       openMenu === item.label ? 'text-ibms-blue bg-ibms-light/50' : ''
                     }`}
                   >
                     {item.label}
                     {item.children && (
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-300 ${openMenu === item.label ? 'rotate-180' : ''}`}
+                        className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${openMenu === item.label ? 'rotate-180' : ''}`}
                         strokeWidth={2}
                       />
                     )}
