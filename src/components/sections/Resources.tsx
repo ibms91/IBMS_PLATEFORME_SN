@@ -13,7 +13,7 @@ export function Resources() {
         <div className="grid grid-cols-12 gap-6 mb-12">
           <div className="col-span-12 md:col-span-8">
             <Reveal>
-              <div className="label text-ibms-blue mb-4">Blog & Actualités</div>
+              <div className="label text-ibms-blue mb-4">Blog et articles</div>
               <h2 className="text-section-title font-extrabold text-ibms-ink">
                 Idées, guides
                 <br />
@@ -22,6 +22,7 @@ export function Resources() {
             </Reveal>
           </div>
           <div className="col-span-12 md:col-span-4 md:flex md:items-end md:justify-end gap-6">
+            <Reveal delay={150}><ArrowLink to="/ressources-gratuites" variant="blue">Cours gratuits</ArrowLink></Reveal>
             <Reveal delay={200}><ArrowLink to="/guides" variant="blue">Guides</ArrowLink></Reveal>
             <Reveal delay={300}><ArrowLink to="/blog" variant="blue">Tous les articles</ArrowLink></Reveal>
           </div>

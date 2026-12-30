@@ -4,6 +4,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { FormatBadge } from '@/components/ui/FormatBadge';
 import { ArrowRight, ArrowLeft, Clock, Monitor, Signal, Check } from 'lucide-react';
 import { formationDetails, formations, PAIEMENT_2027, COACH_2027 } from '@/data/site';
+import { DirigeantsPage } from '@/pages/DirigeantsPage';
 import { INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
 
 export function FormationDetailPage() {
@@ -11,6 +12,8 @@ export function FormationDetailPage() {
   const formation = formations.find((f) => f.num === id);
 
   if (!formation) return <Navigate to="/formations" replace />;
+
+  if (formation.num === '13') return <DirigeantsPage />;
 
   const detail = formationDetails.find((item) => item.formationNum === formation.num);
 

@@ -7,6 +7,7 @@ import { formations } from '@/data/site';
 
 // Tout le catalogue est visible d'un coup : 4 formations par ligne sur grand écran.
 export function Formations() {
+  const dirigeants = formations.find((formation) => formation.num === '13');
   return (
     <section id="formations" className="section-pad bg-ibms-cream">
       <div className="container-ibms">
@@ -21,7 +22,7 @@ export function Formations() {
         </div>
 
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {formations.map((formation) => (
+          {formations.filter((formation) => formation.num !== '13').map((formation) => (
             <li key={formation.num}>
               <Link
                 to={`/formations/${formation.num}`}
@@ -51,6 +52,26 @@ export function Formations() {
               </Link>
             </li>
           ))}
+          {dirigeants && (
+            <li className="col-span-full">
+              <Link
+                to={`/formations/${dirigeants.num}`}
+                className="group grid overflow-hidden rounded-2xl bg-gradient-to-r from-[#0a1f4d] to-[#1a5796] text-white transition-shadow duration-300 hover:shadow-xl md:grid-cols-[2fr_3fr]"
+              >
+                <img src={dirigeants.image} alt="" loading="lazy" className="h-56 w-full object-cover md:h-full md:max-h-80" />
+                <div className="flex flex-col items-start justify-center p-6 md:p-10">
+                  <span className="mb-4 rounded-lg bg-[#FF6B00] px-3 py-1 text-xs font-extrabold text-[#1d0c00]">Nouveau</span>
+                  <h3 className="max-w-lg text-2xl font-extrabold leading-tight md:text-3xl">{dirigeants.title}</h3>
+                  <p className="mt-3 text-white/85">{dirigeants.duration}</p>
+                  <p className="mt-2 text-lg font-extrabold text-[#ffb27a]">{dirigeants.price}</p>
+                  <span className="mt-5 flex items-center gap-2 font-bold">
+                    Voir le programme
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </section>

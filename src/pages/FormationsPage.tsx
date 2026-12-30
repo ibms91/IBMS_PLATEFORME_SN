@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
+import { JeuModules } from '@/components/sections/Jeux';
 import { FormatBadge } from '@/components/ui/FormatBadge';
 import { RentreeBlock, INSCRIPTION_URL } from '@/components/ui/RentreeBlock';
 import { formations, trainingProjects, PAIEMENT_2027, COACH_2027 } from '@/data/site';
@@ -163,6 +164,10 @@ export function FormationsPage() {
             </div>
           )}
         </div>
+      </section>
+
+      <section className="bg-white pb-20 md:pb-28">
+        <div className="container-ibms"><JeuModules /></div>
       </section>
 
       {/* Projets réalisés */}

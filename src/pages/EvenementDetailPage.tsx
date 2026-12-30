@@ -23,7 +23,7 @@ export function EvenementDetailPage() {
             <div className="col-span-12 lg:col-span-8">
               <Reveal>
                 <div className="mb-8 overflow-hidden rounded-3xl">
-                  <img src={event.image} alt={event.title} className="h-72 w-full object-cover object-[center_28%] md:h-96" />
+                  <img src={event.image} alt={event.imageAlt} className="h-72 w-full object-cover object-[center_28%] md:h-96" />
                 </div>
               </Reveal>
               <Reveal delay={100}>
@@ -36,10 +36,10 @@ export function EvenementDetailPage() {
               </Reveal>
               <Reveal delay={200}>
                 <div className="mt-8">
-                  <Link to="/contact" className="btn-primary">
-                    Nous contacter à propos de cet événement
+                  <a href={event.href} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    {event.cta}
                     <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </a>
                 </div>
               </Reveal>
             </div>
@@ -51,7 +51,7 @@ export function EvenementDetailPage() {
                   <ul className="space-y-4">
                     <li className="flex items-center gap-3">
                       <Calendar className="h-5 w-5 text-ibms-blue" />
-                      <div><div className="label text-ibms-slate">Date</div><div className="text-sm font-semibold text-ibms-ink">{event.date} {event.month} 2025</div></div>
+                      <div><div className="label text-ibms-slate">Date</div><div className="text-sm font-semibold text-ibms-ink">{event.when}</div></div>
                     </li>
                     <li className="flex items-center gap-3">
                       <Clock className="h-5 w-5 text-ibms-blue" />

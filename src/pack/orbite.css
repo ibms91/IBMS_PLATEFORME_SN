@@ -1,0 +1,16 @@
+@keyframes pk-orbite{to{rotate:360deg}}
+.pk-orb{
+--n:#183C78;--o:#FF6B00;
+.orb{--R:258px;--r:148px;position:relative;width:min(100%,560px);aspect-ratio:1;margin:auto;container-type:inline-size}.orb>div{position:absolute;inset:0}.ring::before{content:"";position:absolute;inset:var(--i);border:1.5px solid rgba(255,255,255,.28);border-radius:50%}.ring{animation:pk-orbite 64s linear infinite;pointer-events:none}.ring .s{animation:pk-orbite 64s linear infinite reverse}.in{--d:23.5cqw;--i:26.5%;animation-duration:44s;animation-direction:reverse}.in .s{animation-duration:44s;animation-direction:normal}.ou{--d:41cqw;--i:9%}
+.p{position:absolute;inset:0;transform:rotate(var(--a))}.q{position:absolute;left:50%;top:50%;width:0;height:0;transform:translateX(var(--d)) rotate(calc(-1*var(--a)))}.s{position:absolute;width:17cqw;height:17cqw;left:-8.5cqw;top:-8.5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw}.s svg{width:10.5cqw;height:10.5cqw;padding:2.3cqw;border-radius:50%;background:#fff;fill:none;stroke:var(--n);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 8px 22px rgba(5,16,42,.35)}.in .s svg{background:var(--o);stroke:#1d0c00}.s span{font-weight:700;font-size:max(11px,2.15cqw);line-height:1.15;white-space:nowrap;text-shadow:0 1px 6px #0a1f4d}
+.ou .p:first-child svg{background:var(--o);stroke:#1d0c00;width:12.5cqw;height:12.5cqw}.in .s svg{background:#cfe6f6!important;stroke:var(--n)!important}.orb .ce{inset:36%;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1.6cqw rgba(255,255,255,.14),0 14px 40px rgba(5,16,42,.4)}.ce img{width:66%}
+
+.ring{box-shadow:none}
+.stop .ring,.stop .s{animation-play-state:paused}
+@media(max-width:860px){.in .s span{display:none}.s span{font-size:11px}}
+}
+/* Choix de Mouhamed Ndiaye : l'animation tourne aussi en mode « moins d'animations », avec un bouton de pause. */
+@media (prefers-reduced-motion:reduce){
+.pk-orb .ring,.pk-orb .ring .s{animation-duration:64s!important;animation-iteration-count:infinite!important}
+.pk-orb .ring.in,.pk-orb .ring.in .s{animation-duration:44s!important}
+}

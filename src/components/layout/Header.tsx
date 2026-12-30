@@ -149,7 +149,7 @@ export function Header() {
                 href="https://form.jotform.com/261413065241042"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#ff6a00] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
+                className="hidden items-center gap-2 whitespace-nowrap rounded-xl bg-[#ff6a00] min-[1700px]:inline-flex px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105"
               >
                 Choisir une formation
               </a>

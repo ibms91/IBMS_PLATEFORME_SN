@@ -30,6 +30,8 @@ import { ServiceDetailPage } from '@/pages/ServiceDetailPage';
 import { ProjetsPage } from '@/pages/ProjetsPage';
 import { BlogPage } from '@/pages/BlogPage';
 import { ArticleDetailPage } from '@/pages/ArticleDetailPage';
+import { RessourcesGratuitesPage } from '@/pages/RessourcesGratuitesPage';
+import { MetiersNumerique } from '@/components/sections/MetiersNumerique';
 import { GuidesPage } from '@/pages/GuidesPage';
 import { GuideDetailPage } from '@/pages/GuideDetailPage';
 import { EquipePage } from '@/pages/EquipePage';
@@ -49,6 +51,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <MetiersNumerique />
       <Formations />
       <Vision />
       <MotDuCEO />
@@ -88,6 +91,8 @@ function App() {
           <Route path="/projets/:id" element={<ProjetDetailPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:id" element={<ArticleDetailPage />} />
+          <Route path="/ressources-gratuites" element={<RessourcesGratuitesPage />} />
+          <Route path="/ressources-gratuites/:slug" element={<RessourcesGratuitesPage />} />
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:id" element={<GuideDetailPage />} />
           <Route path="/equipe" element={<EquipePage />} />

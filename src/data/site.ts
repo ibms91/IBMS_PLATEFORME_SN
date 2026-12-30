@@ -1,4 +1,4 @@
-﻿// Images Pexels
+// Images Pexels
 export const images = {
   heroMain: 'https://images.pexels.com/photos/33920044/pexels-photo-33920044.jpeg?auto=compress&cs=tinysrgb&w=828',
   heroSecondary: 'https://images.pexels.com/photos/33920035/pexels-photo-33920035.jpeg?auto=compress&cs=tinysrgb&w=828',
@@ -17,11 +17,11 @@ export const images = {
   event1: 'https://images.pexels.com/photos/30879378/pexels-photo-30879378.jpeg?auto=compress&cs=tinysrgb&w=1200',
   event2: 'https://images.pexels.com/photos/8276608/pexels-photo-8276608.jpeg?auto=compress&cs=tinysrgb&w=1200',
   event3: 'https://images.pexels.com/photos/17385732/pexels-photo-17385732.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  team1: '/assets/images/equipe/ndiaye.jpeg',
-  team2: '/assets/images/equipe/abdouaziz.jpeg',
-  team3: '/assets/images/equipe/justesse.jpeg',
-  team4: '/assets/images/equipe/sidy.jpeg',
-  team5: '/assets/images/equipe/salimata.jpeg',
+  team1: '/assets/images/nouveautes/mohamed.jpg',
+  team2: '/assets/images/nouveautes/abdou.jpg',
+  team3: '/assets/images/nouveautes/justesse.jpg',
+  team4: '/assets/images/nouveautes/sidy.jpg',
+  team5: '/assets/images/nouveautes/salimata.jpg',
   team6: '/assets/images/equipe/nafissatou.jpeg',
   project1: 'https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&cs=tinysrgb&w=800',
   project2: 'https://images.pexels.com/photos/38906370/pexels-photo-38906370.jpeg?auto=compress&cs=tinysrgb&w=800',
@@ -65,7 +65,8 @@ export const navItems: NavItem[] = [
       { label: 'Développeur Web et IA', num: '02', desc: 'Des sites et des applications avec l\'aide de l\'IA.', path: '/formations/02' },
       { label: 'UX design', num: '04', desc: 'Parcours, maquettes et prototypes.', path: '/formations/04' },
       { label: 'Marketing digital', num: '10', desc: 'Attirer des clients et vendre en ligne.', path: '/formations/10' },
-      { label: 'Toutes les formations 2027', num: '12+', desc: 'Les 12 formations, avec durées et tarifs.', path: '/formations' },
+      { label: 'L’IA pour les hauts cadres et les dirigeants', num: 'Nouveau', desc: '12 heures, 4 sessions de 3 heures.', path: '/formations/13' },
+      { label: 'Toutes les formations 2027', num: '13', desc: 'Les 13 formations, avec durées et tarifs.', path: '/formations' },
     ],
   },
   {
@@ -89,15 +90,18 @@ export const navItems: NavItem[] = [
     ],
   },
   {
-    label: 'Blog',
+    label: 'Blog et articles',
     href: '/blog',
   },
   {
-    label: 'Ressources',
-    href: '/guides',
+    label: 'Ressources et cours gratuits',
+    href: '/ressources-gratuites',
     children: [
-      { label: 'Guides', num: '01', desc: 'Ressources pédagogiques détaillées.', path: '/guides' },
-      { label: 'Événements', num: '02', desc: 'Formations, ateliers et conférences.', path: '/evenements' },
+      { label: 'Cours gratuits et quiz', num: '01', desc: 'Marketing, IA, bureautique, Excel, WhatsApp Business.', path: '/ressources-gratuites' },
+      { label: 'Test d’entrepreneur', num: '02', desc: 'Dix situations et ton score sur 20.', path: '/ressources-gratuites/test-entrepreneur' },
+      { label: 'L’IA en chiffres', num: '03', desc: 'Les rapports et les études, en clair.', path: '/ressources-gratuites/ia-en-chiffres' },
+      { label: 'Guides', num: '04', desc: 'Ressources pédagogiques détaillées.', path: '/guides' },
+      { label: 'Événements', num: '05', desc: 'Formations, ateliers et conférences.', path: '/evenements' },
     ],
   },
   {
@@ -139,6 +143,7 @@ export const formations: Formation[] = [
   { num: '10', title: 'Marketing digital', desc: 'Attirer des clients et vendre en ligne : stratégie, contenus, publicité et mesure des résultats.', level: LEVEL_2027, duration: '3 mois + 1 mois de stage', format: FORMAT_2027, image: 'https://images.pexels.com/photos/5999898/pexels-photo-5999898.jpeg?auto=compress&cs=tinysrgb&w=800', category: 'Bureau et business', price: 'Thiès 99 000 F · Dakar 130 000 F', careers: ['Chargé de marketing digital', 'Gestionnaire de publicité en ligne', 'Assistant e-commerce'] },
   { num: '11', title: 'Entreprendre avec l\'IA', desc: 'Passer de l\'idée au projet : étude du marché, offre, prix et communication, avec l\'appui de l\'IA.', level: LEVEL_2027, duration: '1 mois et demi', format: FORMAT_2027, image: 'https://images.pexels.com/photos/9488835/pexels-photo-9488835.jpeg?auto=compress&cs=tinysrgb&w=800', category: 'Bureau et business', price: 'Thiès 50 000 F · Dakar 65 000 F', careers: ['Créateur d\'entreprise', 'Porteur de projet', 'Vendeur en ligne'] },
   { num: '12', title: 'L\'IA au travail', desc: 'Claude et ChatGPT pour écrire, analyser et s\'organiser. Même tarif à Thiès et à Dakar.', level: LEVEL_2027, duration: '2 semaines, 12 heures', format: FORMAT_2027, image: 'https://images.pexels.com/photos/34708698/pexels-photo-34708698.jpeg?auto=compress&cs=tinysrgb&w=800', category: 'Bureau et business', price: '49 000 F par personne · 99 000 F par équipe', careers: ['Évolution dans ton poste', 'Référent IA dans ton équipe', 'Services en freelance'] },
+  { num: '13', title: 'L’IA pour les hauts cadres et les dirigeants', desc: 'Maîtriser l’intelligence artificielle, automatiser ce qui prend du temps et décider avec plus de recul.', level: 'Aucune connaissance technique demandée', duration: '12 heures, 4 sessions de 3 heures', format: FORMAT_2027, image: '/assets/images/nouveautes/cadres.jpg', category: 'Bureau et business', price: '149 000 F par personne', careers: ['Chef d’entreprise', 'Directeur', 'Haut cadre', 'Responsable de service'] },
 ];
 
 export type TrainingProject = {
@@ -635,7 +640,7 @@ export type Stat = {
 
 export const stats: Stat[] = [
   { value: 500, suffix: '+', label: 'Étudiants accompagnés' },
-  { value: 15, suffix: '+', label: 'Formations' },
+  { value: 13, suffix: '', label: 'Formations' },
   { value: 98, suffix: '%', label: 'Taux de satisfaction' },
   { value: 6, suffix: '+', label: 'Partenaires' },
 ];
@@ -643,30 +648,34 @@ export const stats: Stat[] = [
 export type EventItem = {
   date: string;
   month: string;
+  /** Date complète affichée sur la carte. */
+  when: string;
   title: string;
   type: string;
   desc: string;
   image: string;
+  imageAlt: string;
   location: string;
   time: string;
+  cta: string;
+  href: string;
   longDesc: string[];
 };
 
+const waEvent = (message: string) => `https://wa.me/221773962707?text=${encodeURIComponent(message)}`;
+
 export const events: EventItem[] = [
-  { date: '12', month: 'OCT', title: 'Formation IA', type: 'Atelier', desc: 'Atelier d\'initiation à l\'intelligence artificielle pour les débutants.', image: images.event1, location: 'Campus IBMS, Dakar', time: '09h00 — 17h00', longDesc: [
-    "Cet atelier d'initiation à l'intelligence artificielle s'adresse aux débutants souhaitant comprendre les fondamentaux de l'IA. Au programme : définitions, cas d'usage concrets, démonstrations pratiques et exercices d'application.",
-    "Aucun prérequis technique n'est nécessaire. Les participants repartiront avec une compréhension claire de ce qu'est l'IA, de ses possibilités et de ses limites actuelles.",
-    "L'atelier est animé par Cheikh Fall, responsable Innovation chez IBMS, avec la participation d'experts invités du secteur."
+  { date: '6', month: 'JANV', when: 'Mercredi 6 janvier, à partir de 20 h, en ligne', title: 'Le Grand Tour des Opportunités 2027', type: 'En ligne', desc: 'Emplois, stages, financements et entreprises qui recrutent : le tour de l’année en une soirée.', image: '/assets/images/nouveautes/ev_tour.jpg', imageAlt: 'Deux jeunes regardent un téléphone', location: 'En ligne', time: 'À partir de 20 h', cta: 'Je participe', href: waEvent('Bonjour IBMS, je veux participer au Grand Tour des Opportunités du 6 janvier.'), longDesc: [
+    'Emplois, stages, financements et entreprises qui recrutent : le tour de l’année en une soirée.',
+    'Écris-nous sur WhatsApp pour participer.'
   ] },
-  { date: '18', month: 'OCT', title: 'Atelier UX', type: 'Atelier', desc: 'Concevoir des interfaces utilisateur efficaces et intuitives.', image: images.event2, location: 'En ligne', time: '14h00 — 18h00', longDesc: [
-    "Cet atelier pratique vous initie à la conception d'interfaces utilisateur efficaces. Vous découvrirez les principes du design centré sur l'utilisateur, la création de maquettes filaires et de prototypes interactifs.",
-    "L’atelier comprend des exercices pratiques avec des outils de prototypage, des séances de retour d’expérience et une étude de cas réelle.",
-    "À l'issue de la session, vous aurez conçu un prototype d'interface complet et présenté votre travail au reste du groupe."
+  { date: '9', month: 'JANV', when: 'Samedi 9 janvier, en ligne', title: 'Masterclass cybersécurité', type: 'En ligne', desc: 'Reconnaître les arnaques et protéger ses comptes, son téléphone et sa famille.', image: '/assets/images/nouveautes/ev_cyber.jpg', imageAlt: 'Un homme se cache les yeux devant son téléphone', location: 'En ligne', time: 'Heure communiquée sur WhatsApp', cta: 'Je participe', href: waEvent('Bonjour IBMS, je veux participer à la masterclass cybersécurité du 9 janvier.'), longDesc: [
+    'Reconnaître les arnaques et protéger ses comptes, son téléphone et sa famille.',
+    'Écris-nous sur WhatsApp pour participer.'
   ] },
-  { date: '25', month: 'OCT', title: 'Conférence Innovation', type: 'Conférence', desc: 'L\'innovation technologique en Afrique : défis et opportunités.', image: images.event3, location: 'Campus IBMS, Dakar', time: '10h00 — 16h00', longDesc: [
-    "Cette conférence rassemble entrepreneurs, étudiants et professionnels autour de l'innovation technologique en Afrique. Des intervenants de renom partageront leurs expériences sur les défis et opportunités du continent.",
-    "Au programme : une table ronde sur l'écosystème technologique africain, des présentations de jeunes entreprises innovantes et des échanges avec les acteurs clés du secteur.",
-    "L'entrée est libre, mais l'inscription est obligatoire. Le nombre de places est limité."
+  { date: '18', month: 'JANV', when: 'Lundi 18 janvier, Thiès et Dakar', title: 'La rentrée IBMS', type: 'Rentrée', desc: 'Les formations commencent, sur place ou en ligne.', image: '/assets/images/nouveautes/ev_rentree.jpg', imageAlt: 'Un professionnel souriant devant son ordinateur', location: 'Thiès, Dakar ou en ligne', time: 'Selon la formation choisie', cta: 'Je m’inscris', href: 'https://tally.so/r/Nq0240', longDesc: [
+    'Les formations commencent, sur place ou en ligne.',
+    'Choisis ta formation et inscris-toi en ligne.'
   ] },
 ];
 
@@ -853,22 +862,22 @@ export type Testimonial = {
 };
 export const testimonials: Testimonial[] = [
   {
-    name: 'M. Diop',
-    role: 'Enseignant à IBMS',
-    text: "En tant qu'enseignant à IBMS, je constate l'importance d'une formation axée sur la pratique et la transmission des compétences.",
-    image: '/assets/images/temoignages/diop.jpg',
+    name: 'Aminata Diop',
+    role: 'Apprenante à IBMS, étudiante à l’UAM',
+    text: 'Mon expérience auprès d’IBMS m’a permis de mieux découvrir le secteur du numérique et de développer mes compétences.',
+    image: '/assets/images/nouveautes/t_aminata.jpg',
   },
   {
-    name: 'Aminata Diop',
-    role: 'Étudiante à l’UAM',
-    text: "Mon expérience auprès d’IBMS m’a permis de mieux découvrir le secteur du numérique et de développer mes compétences.",
-    image: '/assets/images/temoignages/aminata.jpg',
+    name: 'M. Diome',
+    role: 'Chef d’antenne de l’ANPEJ à Thiès',
+    text: 'Je constate l’importance d’une formation axée sur la pratique et la transmission des compétences.',
+    image: '/assets/images/nouveautes/t_diop.jpg',
   },
   {
     name: 'Ousmane Taha Niang',
-    role: 'Intervenant à IBMS',
-    text: "IBMS représente une opportunité d'approfondir mes connaissances et de développer de nouvelles compétences numériques.",
-    image: '/assets/images/temoignages/ousmane.jpg',
+    role: 'Bénéficiaire du programme',
+    text: 'IBMS représente une opportunité d’approfondir mes connaissances et de développer de nouvelles compétences numériques.',
+    image: '/assets/images/nouveautes/t_ousmane.jpg',
   },
 ];
 
