@@ -372,7 +372,6 @@ export type Project = {
   tech: string[];
   result: string;
   image: string;
-  imagePosition?: string;
   challenge: string;
   solution: string[];
   impact: string[];
@@ -388,8 +387,7 @@ export const projects: Project[] = [
     desc: "Des lunettes intelligentes conçues pour faciliter les déplacements des personnes aveugles ou malvoyantes grâce à la détection d’obstacles et à des alertes vocales.",
     tech: ['ESP32-C3', 'Bluetooth Low Energy', 'React', 'Web Bluetooth', 'Synthèse vocale'],
     result: 'Détection d’obstacles et alertes vocales',
-    image: 'https://images.pexels.com/photos/8327699/pexels-photo-8327699.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    imagePosition: '50% 62%',
+    image: '/assets/images/projects/afrisight.svg',
     challenge: "Les personnes aveugles ou malvoyantes peuvent rencontrer des obstacles difficiles à anticiper lors de leurs déplacements. AfriSight explore une assistance accessible, légère et connectée.",
     solution: [
       "Utilisation d’un capteur infrarouge relié à un microcontrôleur ESP32-C3 pour détecter un obstacle.",
@@ -412,8 +410,7 @@ export const projects: Project[] = [
     desc: "Un agent économique vocal pensé pour aider les commerçants, artisans et petits entrepreneurs à suivre leur activité, avec une approche adaptée aux usages locaux et à la langue wolof.",
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Reconnaissance vocale'],
     result: 'Agent vocal métier en construction',
-    image: 'https://images.pexels.com/photos/39916918/pexels-photo-39916918.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    imagePosition: '50% 12%',
+    image: '/assets/images/projects/jefal.svg',
     challenge: "De nombreux petits acteurs économiques suivent leurs ventes, dépenses, dettes et stocks dans des cahiers ou de mémoire. JËFAL vise à rendre la gestion quotidienne plus simple grâce à la voix.",
     solution: [
       "Conception d’un backend API avec FastAPI et une base de données PostgreSQL.",
@@ -436,7 +433,7 @@ export const projects: Project[] = [
     desc: "Une solution numérique orientée vers l’organisation du transport, la gestion des véhicules et les réservations, avec des interfaces adaptées aux différents rôles.",
     tech: ['TypeScript', 'React', 'Supabase'],
     result: 'Solution de gestion du transport en construction',
-    image: 'https://images.pexels.com/photos/18189671/pexels-photo-18189671.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/assets/images/projects/joj-transport.svg',
     challenge: "La gestion du transport nécessite de coordonner les véhicules, les réservations et les informations entre les différents intervenants. Le projet explore une centralisation de ces opérations.",
     solution: [
       "Conception d’une interface web basée sur TypeScript.",
@@ -458,7 +455,7 @@ export const projects: Project[] = [
     desc: "Une application mobile dont l’objectif est de faciliter la recherche de pharmacies de garde et l’accès aux informations utiles pour le public.",
     tech: ['Dart', 'Flutter'],
     result: 'Application mobile en développement',
-    image: 'https://images.pexels.com/photos/30678215/pexels-photo-30678215.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/assets/images/projects/pharmacie-h24.svg',
     challenge: "Trouver rapidement une pharmacie de garde peut être difficile lorsqu’on ne dispose pas d’informations pratiques facilement accessibles.",
     solution: [
       "Développement du projet avec l’écosystème Flutter et Dart.",
@@ -480,7 +477,7 @@ export const projects: Project[] = [
     desc: "Un site vitrine professionnel destiné à présenter l’activité d’une pâtisserie et à renforcer sa présence sur le web.",
     tech: ['HTML', 'CSS', 'JavaScript'],
     result: 'Site vitrine web',
-    image: 'https://images.pexels.com/photos/27917034/pexels-photo-27917034.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/assets/images/projects/maxidelices.svg',
     challenge: "Une activité de pâtisserie doit pouvoir présenter ses produits et son identité de manière claire, attractive et accessible sur différents écrans.",
     solution: [
       "Création d’une structure web avec HTML.",
@@ -502,7 +499,7 @@ export const projects: Project[] = [
     desc: "Un site vitrine pour une structure spécialisée dans l’accompagnement autour des études et des voyages.",
     tech: ['HTML', 'CSS', 'JavaScript'],
     result: 'Site vitrine web',
-    image: 'https://images.pexels.com/photos/4173219/pexels-photo-4173219.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/assets/images/projects/panafrica.svg',
     challenge: "Les personnes intéressées par des études ou un projet de voyage ont besoin de comprendre les services proposés et de trouver facilement les informations utiles.",
     solution: [
       "Conception d’une présence web dédiée à la structure.",
@@ -525,7 +522,7 @@ export const projects: Project[] = [
     desc: 'Une plateforme dédiée à la formation et à l’apprentissage.',
     tech: ['Web', 'JavaScript', 'Vercel'],
     result: 'Plateforme de formation en ligne',
-    image: 'https://images.pexels.com/photos/32546593/pexels-photo-32546593.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=1200&h=750',
+    image: '/assets/images/projects/sesama-academy.svg',
     url: 'https://sesama-academy.vercel.app',
     challenge: 'Faciliter la présentation des formations et l’accès aux informations pédagogiques.',
     solution: [
@@ -546,7 +543,7 @@ export const projects: Project[] = [
     desc: 'Une plateforme de gestion intégrée qui numérise le fonctionnement de l’établissement : suivi des étudiants, gestion du personnel et organisation des activités scolaires depuis un même espace.',
     tech: ['Gestion scolaire', 'Suivi des étudiants', 'Gestion du personnel', 'Numérisation'],
     result: 'Gestion centralisée et numérisée de l’établissement',
-    image: 'https://images.pexels.com/photos/3869652/pexels-photo-3869652.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/assets/images/projects/infosits.svg',
     url: 'https://campus-infosit.vercel.app/',
     challenge: 'La gestion d’un établissement mobilise de nombreuses informations liées aux étudiants, au personnel et aux activités quotidiennes. Infosits propose de réunir ces processus dans une plateforme numérique pour faciliter leur suivi et leur organisation.',
     solution: [

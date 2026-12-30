@@ -25,7 +25,7 @@ export function ProjetDetailPage() {
             <div className="col-span-12 lg:col-span-7">
               <Reveal>
                 <div className="mb-8 overflow-hidden rounded-3xl">
-                  <img src={project.image} style={{ objectPosition: project.imagePosition }} alt={project.title} className="h-72 w-full object-cover md:h-96" />
+                  <img src={project.image} alt={project.title} className="h-72 w-full object-cover md:h-96" />
                 </div>
               </Reveal>
               <Reveal delay={100}>

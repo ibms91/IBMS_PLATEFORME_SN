@@ -64,10 +64,9 @@ export function ProjetsPage() {
 
                     <img
                       src={project.image}
-                    style={{ objectPosition: project.imagePosition }}
                       alt={`Illustration du projet ${project.title}`}
                       loading="lazy"
-                      className="relative z-10 h-full w-full object-cover transition-transform duration-700 ease-ibms group-hover:scale-105"
+                      className="relative z-10 h-full w-full object-contain p-5 transition-transform duration-700 ease-ibms group-hover:scale-105 sm:p-7"
                     />
 
                     <div className="absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-ibms-navy/10 to-transparent" />
