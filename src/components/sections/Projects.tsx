@@ -58,9 +58,10 @@ export function Projects() {
 
                   <img
                     src={project.image}
+                    style={{ objectPosition: project.imagePosition }}
                     alt={`Illustration du projet ${project.title}`}
                     loading="lazy"
-                    className="relative z-10 h-full w-full object-contain p-5 transition-transform duration-700 ease-ibms group-hover:scale-105 sm:p-7"
+                    className="relative z-10 h-full w-full object-cover transition-transform duration-700 ease-ibms group-hover:scale-105"
                   />
 
                   <span className="absolute left-4 top-4 z-20 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-ibms-navy shadow-sm backdrop-blur">

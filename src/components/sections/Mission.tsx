@@ -73,7 +73,7 @@ export function Mission() {
                 <img
                   src={images.mission}
                   alt="Équipe collaborant autour de solutions numériques"
-                  className="w-full h-[230px] md:h-[280px] object-cover"
+                  className="w-full h-[230px] md:h-[280px] object-cover object-[center_34%]"
                   loading="lazy"
                 />
               </div>

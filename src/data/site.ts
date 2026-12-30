@@ -2,7 +2,7 @@
 export const images = {
   heroMain: 'https://images.pexels.com/photos/33920044/pexels-photo-33920044.jpeg?auto=compress&cs=tinysrgb&w=828',
   heroSecondary: 'https://images.pexels.com/photos/33920035/pexels-photo-33920035.jpeg?auto=compress&cs=tinysrgb&w=828',
-  mission: 'https://images.pexels.com/photos/1181418/pexels-photo-1181418.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  mission: 'https://images.pexels.com/photos/9301196/pexels-photo-9301196.jpeg?auto=compress&cs=tinysrgb&w=1200',
   contact: 'https://images.pexels.com/photos/8636605/pexels-photo-8636605.jpeg?auto=compress&cs=tinysrgb&w=1200',
   formation1: 'https://images.pexels.com/photos/19805876/pexels-photo-19805876.jpeg?auto=compress&cs=tinysrgb&w=1200',
   formation2: 'https://images.pexels.com/photos/4559598/pexels-photo-4559598.jpeg?auto=compress&cs=tinysrgb&w=1200',
@@ -14,9 +14,9 @@ export const images = {
   formation8: 'https://images.pexels.com/photos/1181251/pexels-photo-1181251.jpeg?auto=compress&cs=tinysrgb&w=1200',
   formation9: 'https://images.pexels.com/photos/6457546/pexels-photo-6457546.jpeg?auto=compress&cs=tinysrgb&w=1200',
   formation10: 'https://images.pexels.com/photos/5668879/pexels-photo-5668879.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  event1: 'https://www.impact.sn/photo/art/grande/90940853-64033919.jpg?v=1757174098',
-  event2: 'https://gn-university.com/uploads/uidesign.png',
-  event3: 'https://saltis-techinov.org/_next/image?q=75&url=%2Fimages%2Fretour_photo%2FIMG_3647-scaled.jpg&w=1200',
+  event1: 'https://images.pexels.com/photos/30879378/pexels-photo-30879378.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  event2: 'https://images.pexels.com/photos/8276608/pexels-photo-8276608.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  event3: 'https://images.pexels.com/photos/17385732/pexels-photo-17385732.jpeg?auto=compress&cs=tinysrgb&w=1200',
   team1: '/assets/images/equipe/ndiaye.jpeg',
   team2: '/assets/images/equipe/abdouaziz.jpeg',
   team3: '/assets/images/equipe/justesse.jpeg',
@@ -293,10 +293,10 @@ export type Guide = {
 };
 
 export const guides: Guide[] = [
-  { num: '01', category: 'Technologie', title: 'Les bases pour lancer un projet numérique', desc: 'Une méthode courte pour passer d’une idée à un premier périmètre concret.', readTime: '6 min', image: images.project4, content: ['Commencez par le problème à résoudre, pas par l’outil à choisir.', 'Définissez un premier périmètre observable : un utilisateur, un besoin et une action principale.', 'Testez rapidement avec quelques utilisateurs et documentez les apprentissages avant d’élargir le projet.'] },
-  { num: '02', category: 'Intelligence artificielle', title: 'Adopter l’IA avec méthode', desc: 'Les questions essentielles à poser avant d’introduire un outil d’intelligence artificielle.', readTime: '5 min', image: images.formation2, content: ['Identifiez une tâche répétitive et mesurez le temps qu’elle consomme aujourd’hui.', 'Vérifiez la qualité des données, la confidentialité et le rôle de la validation humaine.', 'Commencez par un usage limité, mesurez les résultats et formalisez les règles d’utilisation.'] },
-  { num: '03', category: 'Carrière', title: 'Construire un portfolio qui parle', desc: 'Présenter ses compétences par des preuves simples, lisibles et contextualisées.', readTime: '4 min', image: images.formation1, content: ['Choisissez deux ou trois projets représentatifs plutôt qu’une longue liste.', 'Expliquez le contexte, votre rôle, les choix réalisés et ce que vous avez appris.', 'Ajoutez un lien fonctionnel ou une démonstration lorsque cela est possible.'] },
-  { num: '04', category: 'Compétences digitales', title: 'Organiser sa veille numérique', desc: 'Une routine réaliste pour apprendre sans se disperser.', readTime: '4 min', image: images.formation3, content: ['Choisissez un thème prioritaire pour une période donnée.', 'Sélectionnez quelques sources fiables et notez les idées directement applicables.', 'Transformez chaque apprentissage en exercice, note ou partage avec votre équipe.'] },
+  { num: '01', category: 'Technologie', title: 'Les bases pour lancer un projet numérique', desc: 'Une méthode courte pour passer d’une idée à un premier périmètre concret.', readTime: '6 min', image: 'https://images.pexels.com/photos/30688909/pexels-photo-30688909.jpeg?auto=compress&cs=tinysrgb&w=1200', content: ['Commencez par le problème à résoudre, pas par l’outil à choisir.', 'Définissez un premier périmètre observable : un utilisateur, un besoin et une action principale.', 'Testez rapidement avec quelques utilisateurs et documentez les apprentissages avant d’élargir le projet.'] },
+  { num: '02', category: 'Intelligence artificielle', title: 'Adopter l’IA avec méthode', desc: 'Les questions essentielles à poser avant d’introduire un outil d’intelligence artificielle.', readTime: '5 min', image: 'https://images.pexels.com/photos/9301262/pexels-photo-9301262.jpeg?auto=compress&cs=tinysrgb&w=1200', content: ['Identifiez une tâche répétitive et mesurez le temps qu’elle consomme aujourd’hui.', 'Vérifiez la qualité des données, la confidentialité et le rôle de la validation humaine.', 'Commencez par un usage limité, mesurez les résultats et formalisez les règles d’utilisation.'] },
+  { num: '03', category: 'Carrière', title: 'Construire un portfolio qui parle', desc: 'Présenter ses compétences par des preuves simples, lisibles et contextualisées.', readTime: '4 min', image: 'https://images.pexels.com/photos/18188382/pexels-photo-18188382.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=top&w=1200&h=750', content: ['Choisissez deux ou trois projets représentatifs plutôt qu’une longue liste.', 'Expliquez le contexte, votre rôle, les choix réalisés et ce que vous avez appris.', 'Ajoutez un lien fonctionnel ou une démonstration lorsque cela est possible.'] },
+  { num: '04', category: 'Compétences digitales', title: 'Organiser sa veille numérique', desc: 'Une routine réaliste pour apprendre sans se disperser.', readTime: '4 min', image: 'https://images.pexels.com/photos/8344842/pexels-photo-8344842.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=bottom&w=1200&h=750', content: ['Choisissez un thème prioritaire pour une période donnée.', 'Sélectionnez quelques sources fiables et notez les idées directement applicables.', 'Transformez chaque apprentissage en exercice, note ou partage avec votre équipe.'] },
 ];
 
 export type Service = {
@@ -372,6 +372,7 @@ export type Project = {
   tech: string[];
   result: string;
   image: string;
+  imagePosition?: string;
   challenge: string;
   solution: string[];
   impact: string[];
@@ -387,7 +388,8 @@ export const projects: Project[] = [
     desc: "Des lunettes intelligentes conçues pour faciliter les déplacements des personnes aveugles ou malvoyantes grâce à la détection d’obstacles et à des alertes vocales.",
     tech: ['ESP32-C3', 'Bluetooth Low Energy', 'React', 'Web Bluetooth', 'Synthèse vocale'],
     result: 'Détection d’obstacles et alertes vocales',
-    image: '/assets/images/projects/afrisight.svg',
+    image: 'https://images.pexels.com/photos/8327699/pexels-photo-8327699.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    imagePosition: '50% 62%',
     challenge: "Les personnes aveugles ou malvoyantes peuvent rencontrer des obstacles difficiles à anticiper lors de leurs déplacements. AfriSight explore une assistance accessible, légère et connectée.",
     solution: [
       "Utilisation d’un capteur infrarouge relié à un microcontrôleur ESP32-C3 pour détecter un obstacle.",
@@ -410,7 +412,8 @@ export const projects: Project[] = [
     desc: "Un agent économique vocal pensé pour aider les commerçants, artisans et petits entrepreneurs à suivre leur activité, avec une approche adaptée aux usages locaux et à la langue wolof.",
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Reconnaissance vocale'],
     result: 'Agent vocal métier en construction',
-    image: '/assets/images/projects/jefal.svg',
+    image: 'https://images.pexels.com/photos/39916918/pexels-photo-39916918.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    imagePosition: '50% 12%',
     challenge: "De nombreux petits acteurs économiques suivent leurs ventes, dépenses, dettes et stocks dans des cahiers ou de mémoire. JËFAL vise à rendre la gestion quotidienne plus simple grâce à la voix.",
     solution: [
       "Conception d’un backend API avec FastAPI et une base de données PostgreSQL.",
@@ -433,7 +436,7 @@ export const projects: Project[] = [
     desc: "Une solution numérique orientée vers l’organisation du transport, la gestion des véhicules et les réservations, avec des interfaces adaptées aux différents rôles.",
     tech: ['TypeScript', 'React', 'Supabase'],
     result: 'Solution de gestion du transport en construction',
-    image: '/assets/images/projects/joj-transport.svg',
+    image: 'https://images.pexels.com/photos/18189671/pexels-photo-18189671.jpeg?auto=compress&cs=tinysrgb&w=1200',
     challenge: "La gestion du transport nécessite de coordonner les véhicules, les réservations et les informations entre les différents intervenants. Le projet explore une centralisation de ces opérations.",
     solution: [
       "Conception d’une interface web basée sur TypeScript.",
@@ -455,7 +458,7 @@ export const projects: Project[] = [
     desc: "Une application mobile dont l’objectif est de faciliter la recherche de pharmacies de garde et l’accès aux informations utiles pour le public.",
     tech: ['Dart', 'Flutter'],
     result: 'Application mobile en développement',
-    image: '/assets/images/projects/pharmacie-h24.svg',
+    image: 'https://images.pexels.com/photos/30678215/pexels-photo-30678215.jpeg?auto=compress&cs=tinysrgb&w=1200',
     challenge: "Trouver rapidement une pharmacie de garde peut être difficile lorsqu’on ne dispose pas d’informations pratiques facilement accessibles.",
     solution: [
       "Développement du projet avec l’écosystème Flutter et Dart.",
@@ -477,7 +480,7 @@ export const projects: Project[] = [
     desc: "Un site vitrine professionnel destiné à présenter l’activité d’une pâtisserie et à renforcer sa présence sur le web.",
     tech: ['HTML', 'CSS', 'JavaScript'],
     result: 'Site vitrine web',
-    image: '/assets/images/projects/maxidelices.svg',
+    image: 'https://images.pexels.com/photos/27917034/pexels-photo-27917034.jpeg?auto=compress&cs=tinysrgb&w=1200',
     challenge: "Une activité de pâtisserie doit pouvoir présenter ses produits et son identité de manière claire, attractive et accessible sur différents écrans.",
     solution: [
       "Création d’une structure web avec HTML.",
@@ -499,7 +502,7 @@ export const projects: Project[] = [
     desc: "Un site vitrine pour une structure spécialisée dans l’accompagnement autour des études et des voyages.",
     tech: ['HTML', 'CSS', 'JavaScript'],
     result: 'Site vitrine web',
-    image: '/assets/images/projects/panafrica.svg',
+    image: 'https://images.pexels.com/photos/4173219/pexels-photo-4173219.jpeg?auto=compress&cs=tinysrgb&w=1200',
     challenge: "Les personnes intéressées par des études ou un projet de voyage ont besoin de comprendre les services proposés et de trouver facilement les informations utiles.",
     solution: [
       "Conception d’une présence web dédiée à la structure.",
@@ -522,7 +525,7 @@ export const projects: Project[] = [
     desc: 'Une plateforme dédiée à la formation et à l’apprentissage.',
     tech: ['Web', 'JavaScript', 'Vercel'],
     result: 'Plateforme de formation en ligne',
-    image: '/assets/images/projects/sesama-academy.svg',
+    image: 'https://images.pexels.com/photos/32546593/pexels-photo-32546593.jpeg?auto=compress&cs=tinysrgb&fit=crop&crop=faces&w=1200&h=750',
     url: 'https://sesama-academy.vercel.app',
     challenge: 'Faciliter la présentation des formations et l’accès aux informations pédagogiques.',
     solution: [
@@ -543,7 +546,7 @@ export const projects: Project[] = [
     desc: 'Une plateforme de gestion intégrée qui numérise le fonctionnement de l’établissement : suivi des étudiants, gestion du personnel et organisation des activités scolaires depuis un même espace.',
     tech: ['Gestion scolaire', 'Suivi des étudiants', 'Gestion du personnel', 'Numérisation'],
     result: 'Gestion centralisée et numérisée de l’établissement',
-    image: '/assets/images/projects/infosits.svg',
+    image: 'https://images.pexels.com/photos/3869652/pexels-photo-3869652.jpeg?auto=compress&cs=tinysrgb&w=1200',
     url: 'https://campus-infosit.vercel.app/',
     challenge: 'La gestion d’un établissement mobilise de nombreuses informations liées aux étudiants, au personnel et aux activités quotidiennes. Infosits propose de réunir ces processus dans une plateforme numérique pour faciliter leur suivi et leur organisation.',
     solution: [
@@ -796,19 +799,19 @@ export const articles: Article[] = [
     "Et toi, si l'IA te rendait une heure par jour, tu en ferais quoi ?",
     "Source : J. M. Keynes, « Economic Possibilities for our Grandchildren », 1930. Photos : Pexels."
   ] },
-  { num: '01', category: 'Innovation', date: '10 oct. 2025', readTime: '5 min', title: "L'IA au service de l'éducation africaine", author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "Comment l'intelligence artificielle transforme l'accès à l'éducation et à la formation sur le continent.", image: 'https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
+  { num: '01', category: 'Innovation', date: '10 oct. 2025', readTime: '5 min', title: "L'IA au service de l'éducation africaine", author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "Comment l'intelligence artificielle transforme l'accès à l'éducation et à la formation sur le continent.", image: 'https://images.pexels.com/photos/33920044/pexels-photo-33920044.jpeg?auto=compress&cs=tinysrgb&w=1200', content: [
     "L'intelligence artificielle est en train de redéfinir l'accès à l'éducation en Afrique. Des plateformes adaptatives aux assistants virtuels, les technologies d'IA ouvrent de nouvelles perspectives pour les apprenants et les formateurs.",
     "Chez IBMS, nous intégrons progressivement ces outils dans nos parcours de formation. L'objectif n'est pas de remplacer l'humain, mais de libérer du temps pour le mentorat, le coaching et les projets concrets.",
     "Les défis restent nombreux : la connectivité, les coûts et la nécessité d'un cadre éthique solide. Mais les possibilités sont importantes, notamment pour les zones rurales et les apprenants éloignés des centres urbains.",
     "Nous croyons que l'IA, utilisée de manière responsable, peut être un puissant levier d'inclusion et de développement des compétences sur le continent."
   ] },
-  { num: '02', category: 'Technologie', date: '3 oct. 2025', readTime: '7 min', title: 'Pourquoi la culture des données est devenue essentielle', author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "La capacité à comprendre et à utiliser les données est désormais une compétence fondamentale.", image: 'https://images.pexels.com/photos/577195/pexels-photo-577195.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
+  { num: '02', category: 'Technologie', date: '3 oct. 2025', readTime: '7 min', title: 'Pourquoi la culture des données est devenue essentielle', author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "La capacité à comprendre et à utiliser les données est désormais une compétence fondamentale.", image: 'https://images.pexels.com/photos/7173020/pexels-photo-7173020.jpeg?auto=compress&cs=tinysrgb&w=1200', content: [
     "La culture des données — la capacité à lire, comprendre et utiliser les données — est devenue une compétence transversale aussi essentielle que la lecture ou l'écriture.",
     "Dans un monde où chaque interaction génère des données, les organisations qui savent les exploiter prennent de meilleures décisions, plus rapidement. Les personnes qui maîtrisent les bases de l’analyse de données sont mieux armées pour évoluer professionnellement.",
     "IBMS intègre des modules consacrés à la culture des données dans plusieurs de ses formations, avec une approche pratique : manipulation de données réelles, visualisation et premières analyses.",
     "L'enjeu n'est pas de former tous les apprenants à la science des données avancée, mais de donner à chacun les clés pour évoluer dans un monde piloté par les données."
   ] },
-  { num: '03', category: 'Méthodologie', date: '26 sept. 2025', readTime: '4 min', title: 'Apprendre par projets : la méthode IBMS', author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "Notre approche pédagogique centrée sur la pratique et les projets concrets.", image: 'https://images.pexels.com/photos/1181370/pexels-photo-1181370.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
+  { num: '03', category: 'Méthodologie', date: '26 sept. 2025', readTime: '4 min', title: 'Apprendre par projets : la méthode IBMS', author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "Notre approche pédagogique centrée sur la pratique et les projets concrets.", image: 'https://images.pexels.com/photos/9433163/pexels-photo-9433163.jpeg?auto=compress&cs=tinysrgb&w=1200', content: [
     "La méthode IBMS repose sur un principe simple : on apprend mieux en faisant. Nos formations alternent théorie et pratique, avec un accent sur les projets concrets.",
     "Chaque parcours se termine par un projet final, évalué par un jury de professionnels. Ce projet permet de valider les compétences acquises et de constituer un portfolio tangible.",
     "Le mentorat individuel est un autre pilier de notre approche. Chaque apprenant bénéficie d'un suivi personnalisé pour surmonter les obstacles et progresser à son rythme.",

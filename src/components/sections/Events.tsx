@@ -31,7 +31,7 @@ export function Events() {
             <Reveal key={idx} delay={idx * 100}>
               <Link to={`/evenements/${idx}`} className="group block rounded-2xl overflow-hidden bg-ibms-cream border border-ibms-veil transition-all duration-500 ease-ibms hover:shadow-xl hover:shadow-ibms-blue/5 hover:border-ibms-blue/20">
                 <div className="relative h-40 overflow-hidden">
-                  <img src={e.image} alt={e.title} className="w-full h-full object-cover transition-transform duration-700 ease-ibms group-hover:scale-105" loading="lazy" />
+                  <img src={e.image} alt={e.title} className="w-full h-full object-cover object-[center_28%] transition-transform duration-700 ease-ibms group-hover:scale-105" loading="lazy" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ibms-navy/70 to-transparent" />
                   <div className="absolute top-3 left-3 bg-white rounded-xl p-2 text-center shadow-lg">
                     <div className="text-2xl font-extrabold text-ibms-ink leading-none">{e.date}</div>

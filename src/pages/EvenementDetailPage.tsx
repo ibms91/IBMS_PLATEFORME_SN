@@ -23,7 +23,7 @@ export function EvenementDetailPage() {
             <div className="col-span-12 lg:col-span-8">
               <Reveal>
                 <div className="mb-8 overflow-hidden rounded-3xl">
-                  <img src={event.image} alt={event.title} className="h-72 w-full object-cover md:h-96" />
+                  <img src={event.image} alt={event.title} className="h-72 w-full object-cover object-[center_28%] md:h-96" />
                 </div>
               </Reveal>
               <Reveal delay={100}>
