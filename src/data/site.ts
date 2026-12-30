@@ -686,7 +686,7 @@ export type Article = {
 export const articlePath = (article: Article) => `/blog/${article.slug ?? article.num}`;
 
 export const articles: Article[] = [
-  { num: "06", slug: "cest-sa-voix-cest-son-visage-mais-ce-nest-pas-lui", category: "Intelligence artificielle", date: "30 déc. 2026", readTime: "5 min", title: "C'est sa voix, c'est son visage, mais ce n'est pas lui", author: "Mouhamed Ndiaye", excerpt: "Un appel de ta mère, une vidéo d'un médecin connu : et si c'était faux ? Comment protéger les tiens quand tes yeux et tes oreilles ne suffisent plus.", image: "https://images.pexels.com/photos/36170593/pexels-photo-36170593.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
+  { num: "06", slug: "cest-sa-voix-cest-son-visage-mais-ce-nest-pas-lui", category: "Intelligence artificielle", date: "30 déc. 2026", readTime: "5 min", title: "C'est sa voix, c'est son visage, mais ce n'est pas lui : comment distinguer le vrai du faux", author: "Mouhamed Ndiaye", excerpt: "Un appel de ta mère, une vidéo d'un médecin connu : et si c'était faux ? Comment protéger les tiens quand tes yeux et tes oreilles ne suffisent plus.", image: "https://images.pexels.com/photos/36170593/pexels-photo-36170593.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "Ton téléphone sonne. C'est ta mère. Elle pleure. « Mon fils, j'ai eu un problème, envoie-moi 50 000 francs, vite. »",
     "Tu ne réfléchis pas. C'est ta mère. Tu ouvres l'application, tu envoies.",
     "Le soir, tu l'appelles pour prendre des nouvelles. Elle rit : « Quel problème ? Je ne t'ai pas appelé. »",
