@@ -4,25 +4,23 @@ import { PartnersMarquee } from '@/components/ui/PartnersMarquee';
 
 export function Partners() {
   return (
-    <section id="partenaires" className="section-pad bg-white">
+    <section id="partenaires" className="bg-white py-10 md:py-14">
       <div className="container-ibms">
         <Reveal>
-          <div className="text-center mb-12">
-            <div className="label text-ibms-blue mb-4">Partenaires</div>
-            <h2 className="text-section-title font-extrabold text-ibms-ink">
+          <div className="text-center mb-6">
+            <div className="label text-ibms-blue mb-2">Partenaires</div>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-ibms-ink">
               Ils nous <span className="text-gradient">font confiance.</span>
             </h2>
-
           </div>
         </Reveal>
-
       </div>
 
       <PartnersMarquee />
 
       <div className="container-ibms">
         <Reveal delay={200}>
-          <div className="mt-10 text-center">
+          <div className="mt-6 text-center">
             <Link to="/partenaires" className="btn-secondary">Voir tous nos partenaires</Link>
           </div>
         </Reveal>

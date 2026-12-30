@@ -118,7 +118,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-white/70">
                 <Phone className="h-4 w-4 text-ibms-cyan shrink-0" strokeWidth={2} />
-                +221 76 290 13 64
+                +221 77 396 27 07
               </li>
               <li className="flex items-center gap-2 text-sm text-white/70">
                 <Mail className="h-4 w-4 text-ibms-cyan shrink-0" strokeWidth={2} />

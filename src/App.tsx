@@ -51,6 +51,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <Partners />
       <MetiersNumerique />
       <Formations />
       <Vision />
@@ -63,7 +64,6 @@ function HomePage() {
 <Testimonials />
       <WhySupport />
       <Team />
-      <Partners />
       <Resources />
       <Newsletter />
       <Contact />
