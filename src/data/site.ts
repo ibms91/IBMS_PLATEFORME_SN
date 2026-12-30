@@ -678,6 +678,8 @@ export type Article = {
   readTime: string;
   title: string;
   author: string;
+  authorRole?: string;
+  magazine?: boolean;
   excerpt: string;
   image: string;
   content: string[];
@@ -686,13 +688,13 @@ export type Article = {
 export const articlePath = (article: Article) => `/blog/${article.slug ?? article.num}`;
 
 export const articles: Article[] = [
-  { num: "06", slug: "cest-sa-voix-cest-son-visage-mais-ce-nest-pas-lui", category: "Intelligence artificielle", date: "30 déc. 2026", readTime: "5 min", title: "C'est sa voix, c'est son visage, mais ce n'est pas lui : comment distinguer le vrai du faux", author: "Mouhamed Ndiaye", excerpt: "Un appel de ta mère, une vidéo d'un médecin connu : et si c'était faux ? Comment protéger les tiens quand tes yeux et tes oreilles ne suffisent plus.", image: "https://images.pexels.com/photos/36170593/pexels-photo-36170593.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
+  { num: "06", slug: "cest-sa-voix-cest-son-visage-mais-ce-nest-pas-lui", category: "Intelligence artificielle", date: "30 déc. 2026", readTime: "5 min", title: "C'est sa voix, c'est son visage, mais ce n'est pas lui : comment distinguer le vrai du faux", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "Un appel de ta mère, une vidéo d'un médecin connu : et si c'était faux ? Comment protéger les tiens quand tes yeux et tes oreilles ne suffisent plus.", image: "https://images.pexels.com/photos/13076194/pexels-photo-13076194.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "Ton téléphone sonne. C'est ta mère. Elle pleure. « Mon fils, j'ai eu un problème, envoie-moi 50 000 francs, vite. »",
     "Tu ne réfléchis pas. C'est ta mère. Tu ouvres l'application, tu envoies.",
     "Le soir, tu l'appelles pour prendre des nouvelles. Elle rit : « Quel problème ? Je ne t'ai pas appelé. »",
     "Cette scène est inventée. Mais des arnaques à la voix clonée ont été signalées au Sénégal, et la Commission de protection des données personnelles a donné l'alerte en novembre 2026.",
     "> C'était sa voix. Ce n'était pas elle.",
-    "![Une femme au téléphone, l'air préoccupé](https://images.pexels.com/photos/13076194/pexels-photo-13076194.jpeg?auto=compress&cs=tinysrgb&w=1200)",
+    "![Un jeune homme face à son reflet](https://images.pexels.com/photos/36170593/pexels-photo-36170593.jpeg?auto=compress&cs=tinysrgb&w=1200)",
     "## Tu l'as sûrement déjà vécu",
     "Le vocal transféré vingt fois dans le groupe de la famille. L'offre d'emploi trop belle que ta cousine t'envoie. La vidéo d'un guide religieux qui dit une chose étonnante, et ton oncle qui jure que c'est vrai.",
     "Personne ne partage pour faire du mal. On partage parce qu'on aime les siens et qu'on veut les prévenir. C'est justement ce que les faussaires ont compris.",
@@ -740,7 +742,7 @@ export const articles: Article[] = [
     "Profite de l'appel pour choisir votre mot secret. Et toi, quelle fausse vidéo as-tu crue avant de découvrir la vérité ?",
     "Sources : CDP Sénégal, 6 novembre 2026 ; Africa Check, 31 octobre 2025 ; Computers in Human Behavior Reports, décembre 2024 (56 études) ; Ouestaf News, 23 septembre 2026 (enquête Interpol) ; Dakaractu, 19 février 2026 ; CIO Mag, 9 décembre 2026 (African Youth Survey). Photos : Pexels."
   ] },
-  { num: "05", slug: "2027-lannee-ou-lia-travaille-pour-toi", category: "Intelligence artificielle", date: "29 déc. 2026", readTime: "3 min", title: "2027, l'année où l'IA travaille pour toi", author: "Équipe IBMS", excerpt: "Et si, cette année, tu passais de « l'IA me fait peur » à « l'IA bosse pour moi » ? Voici par où commencer.", image: "https://images.pexels.com/photos/9432945/pexels-photo-9432945.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
+  { num: "05", slug: "2027-lannee-ou-lia-travaille-pour-toi", category: "Intelligence artificielle", date: "29 déc. 2026", readTime: "3 min", title: "2027, l'année où l'IA travaille pour toi", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", excerpt: "Et si, cette année, tu passais de « l'IA me fait peur » à « l'IA bosse pour moi » ? Voici par où commencer.", image: "https://images.pexels.com/photos/9432945/pexels-photo-9432945.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "Janvier 2027. Tu ouvres ton téléphone et tu vois deux sortes de gens. Ceux qui disent : « L'IA va nous remplacer. » Et ceux qui, pendant ce temps, l'ont déjà mise au travail.",
     "Cette année, tu peux choisir ton camp.",
     "## La bonne nouvelle est dans les chiffres",
@@ -766,7 +768,7 @@ export const articles: Article[] = [
     "On te souhaite la deuxième. Et si tu veux la commencer avec nous, la rentrée IBMS est le 18 janvier, à Dakar, à Thiès et en ligne.",
     "Sources : Forum économique mondial, « Future of Jobs Report 2025 » ; allAfrica, 10 juin 2025 (New Deal Technologique) et 30 octobre 2026 (Fondation Gates). Photos : Pexels."
   ] },
-  { num: "04", slug: "et-si-lia-nous-rendait-plus-humains", category: "Intelligence artificielle", date: "29 déc. 2026", readTime: "4 min", title: "Et si l'IA nous rendait plus humains ?", author: "Équipe IBMS", excerpt: "« Tu fais quoi dans la vie ? » Et si, demain, la réponse n'était plus seulement un métier ?", image: "https://images.pexels.com/photos/8910370/pexels-photo-8910370.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
+  { num: "04", slug: "et-si-lia-nous-rendait-plus-humains", category: "Intelligence artificielle", date: "29 déc. 2026", readTime: "4 min", title: "Et si l'IA nous rendait plus humains ?", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", excerpt: "« Tu fais quoi dans la vie ? » Et si, demain, la réponse n'était plus seulement un métier ?", image: "https://images.pexels.com/photos/8910370/pexels-photo-8910370.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "« Tu fais quoi dans la vie ? »",
     "C'est souvent la première question. Au mariage d'un cousin, dans le car rapide, sur WhatsApp. Et on répond toujours pareil : « Je suis comptable. » « Je suis commerçante. » « Je cherche du travail. »",
     "Comme si toute notre vie tenait dans un métier.",
@@ -794,19 +796,19 @@ export const articles: Article[] = [
     "Et toi, si l'IA te rendait une heure par jour, tu en ferais quoi ?",
     "Source : J. M. Keynes, « Economic Possibilities for our Grandchildren », 1930. Photos : Pexels."
   ] },
-  { num: '01', category: 'Innovation', date: '10 oct. 2025', readTime: '5 min', title: "L'IA au service de l'éducation africaine", author: 'Équipe IBMS', excerpt: "Comment l'intelligence artificielle transforme l'accès à l'éducation et à la formation sur le continent.", image: 'https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
+  { num: '01', category: 'Innovation', date: '10 oct. 2025', readTime: '5 min', title: "L'IA au service de l'éducation africaine", author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "Comment l'intelligence artificielle transforme l'accès à l'éducation et à la formation sur le continent.", image: 'https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
     "L'intelligence artificielle est en train de redéfinir l'accès à l'éducation en Afrique. Des plateformes adaptatives aux assistants virtuels, les technologies d'IA ouvrent de nouvelles perspectives pour les apprenants et les formateurs.",
     "Chez IBMS, nous intégrons progressivement ces outils dans nos parcours de formation. L'objectif n'est pas de remplacer l'humain, mais de libérer du temps pour le mentorat, le coaching et les projets concrets.",
     "Les défis restent nombreux : la connectivité, les coûts et la nécessité d'un cadre éthique solide. Mais les possibilités sont importantes, notamment pour les zones rurales et les apprenants éloignés des centres urbains.",
     "Nous croyons que l'IA, utilisée de manière responsable, peut être un puissant levier d'inclusion et de développement des compétences sur le continent."
   ] },
-  { num: '02', category: 'Technologie', date: '3 oct. 2025', readTime: '7 min', title: 'Pourquoi la culture des données est devenue essentielle', author: 'Équipe IBMS', excerpt: "La capacité à comprendre et à utiliser les données est désormais une compétence fondamentale.", image: 'https://images.pexels.com/photos/577195/pexels-photo-577195.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
+  { num: '02', category: 'Technologie', date: '3 oct. 2025', readTime: '7 min', title: 'Pourquoi la culture des données est devenue essentielle', author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "La capacité à comprendre et à utiliser les données est désormais une compétence fondamentale.", image: 'https://images.pexels.com/photos/577195/pexels-photo-577195.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
     "La culture des données — la capacité à lire, comprendre et utiliser les données — est devenue une compétence transversale aussi essentielle que la lecture ou l'écriture.",
     "Dans un monde où chaque interaction génère des données, les organisations qui savent les exploiter prennent de meilleures décisions, plus rapidement. Les personnes qui maîtrisent les bases de l’analyse de données sont mieux armées pour évoluer professionnellement.",
     "IBMS intègre des modules consacrés à la culture des données dans plusieurs de ses formations, avec une approche pratique : manipulation de données réelles, visualisation et premières analyses.",
     "L'enjeu n'est pas de former tous les apprenants à la science des données avancée, mais de donner à chacun les clés pour évoluer dans un monde piloté par les données."
   ] },
-  { num: '03', category: 'Méthodologie', date: '26 sept. 2025', readTime: '4 min', title: 'Apprendre par projets : la méthode IBMS', author: 'Équipe IBMS', excerpt: "Notre approche pédagogique centrée sur la pratique et les projets concrets.", image: 'https://images.pexels.com/photos/1181370/pexels-photo-1181370.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
+  { num: '03', category: 'Méthodologie', date: '26 sept. 2025', readTime: '4 min', title: 'Apprendre par projets : la méthode IBMS', author: 'Mouhamed Ndiaye', authorRole: 'CEO IBMS', excerpt: "Notre approche pédagogique centrée sur la pratique et les projets concrets.", image: 'https://images.pexels.com/photos/1181370/pexels-photo-1181370.jpeg?auto=compress&cs=tinysrgb&w=640', content: [
     "La méthode IBMS repose sur un principe simple : on apprend mieux en faisant. Nos formations alternent théorie et pratique, avec un accent sur les projets concrets.",
     "Chaque parcours se termine par un projet final, évalué par un jury de professionnels. Ce projet permet de valider les compétences acquises et de constituer un portfolio tangible.",
     "Le mentorat individuel est un autre pilier de notre approche. Chaque apprenant bénéficie d'un suivi personnalisé pour surmonter les obstacles et progresser à son rythme.",

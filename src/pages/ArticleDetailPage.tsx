@@ -3,6 +3,7 @@ import { PageLayout } from '@/components/layout/PageLayout';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLeft, ArrowRight, Calendar, Clock, User } from 'lucide-react';
 import { articlePath, articles } from '@/data/site';
+import { MagazineArticle } from '@/components/articles/MagazineArticle';
 
 // « ## » : intertitre, « > » : phrase forte, « ![texte](adresse) » : image, « 1. » : étape.
 function Block({ text, lead }: { text: string; lead: boolean }) {
@@ -38,6 +39,8 @@ export function ArticleDetailPage() {
 
   if (!article) return <Navigate to="/blog" replace />;
 
+  if (article.magazine) return <MagazineArticle key={article.num} article={article} />;
+
   const others = articles.filter((a) => a.num !== article.num);
 
   return (
@@ -53,7 +56,7 @@ export function ArticleDetailPage() {
           <div className="mx-auto max-w-3xl">
             <Reveal>
               <div className="mb-8 flex flex-wrap items-center gap-4 text-sm text-ibms-slate">
-                <span className="flex items-center gap-1.5"><User className="h-4 w-4" />{article.author}</span>
+                <span className="flex items-center gap-1.5"><User className="h-4 w-4" />{article.author}{article.authorRole && `, ${article.authorRole}`}</span>
                 <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{article.date}</span>
                 <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" />{article.readTime} de lecture</span>
               </div>
