@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { COURS_SLUGS, monterRessources } from '@/pack/ressources.js';
 import '@/pack/ressources.css';
 
@@ -9,6 +9,7 @@ export function RessourcesGratuitesPage() {
   const { slug = '' } = useParams();
   const zone = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const connu = slug === '' || COURS_SLUGS.includes(slug);
 
   useEffect(() => {
@@ -17,9 +18,9 @@ export function RessourcesGratuitesPage() {
     // Un nœud neuf à chaque cours : les écouteurs du précédent partent avec lui.
     const app = document.createElement('div');
     hote.replaceChildren(app);
-    monterRessources(app, slug);
+    monterRessources(app, slug, hash);
     window.scrollTo(0, 0);
-  }, [slug, connu]);
+  }, [slug, hash, connu]);
 
   if (!connu) return <Navigate to="/ressources-gratuites" replace />;
 
