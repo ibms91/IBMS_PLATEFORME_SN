@@ -51,8 +51,8 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <Partners />
       <MetiersNumerique />
+      <Partners />
       <Formations />
       <Vision />
       <MotDuCEO />
