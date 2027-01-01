@@ -12,14 +12,18 @@ import { SafeRobot } from '@/components/3d/SafeRobot';
 // Chatbot temporairement désactivé :
 // import { IBMSChatbot } from '@/components/sections/IBMSChatbot';
 
+// Bleu vif de l'accueil : plus profond derrière le texte, plus clair derrière le robot.
+const FOND = 'linear-gradient(120deg, #0E4C9A 0%, #1570C4 48%, #12A5CF 100%)';
+
 const buttonClass =
-  "flex h-14 min-w-0 flex-1 basis-[180px] items-center justify-between gap-2 rounded-xl border border-[#168BFF] bg-[#075BE8] px-4 text-sm font-bold text-white shadow-lg shadow-blue-950/20 transition-all duration-300 hover:bg-[#0875FF] hover:-translate-y-1";
+  "flex h-14 min-w-0 flex-1 basis-[180px] items-center justify-between gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#143C78] shadow-lg shadow-blue-950/20 transition-all duration-300 hover:bg-[#EAF4FB] hover:-translate-y-1";
 
 export function Hero() {
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-gradient-navy pt-[10.75rem] pb-16 sm:pt-[11.5rem] md:pt-[12.5rem] md:pb-20"
+      style={{ background: FOND }}
+      className="relative overflow-hidden pt-[10.75rem] pb-16 sm:pt-[11.5rem] md:pt-[12.5rem] md:pb-20"
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -37,7 +41,7 @@ export function Hero() {
             <Reveal>
               <div className="mb-7 flex flex-wrap items-center gap-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-ibms-cyan" />
-                <span className="label text-ibms-cyan">
+                <span className="label text-[#A9EEFB]">
                   Formation / Innovation / Solutions numériques
                 </span>
                 <span className="hidden h-px w-16 bg-white/50 sm:block" />
@@ -54,15 +58,15 @@ export function Hero() {
             <Reveal delay={100}>
               <h1 className="max-w-4xl text-hero font-serif font-normal tracking-normal text-white">
                 Maîtrisez le numérique{' '}
-                <span className="relative inline-block text-ibms-cyan">
+                <span className="relative inline-block text-[#8FE9FA]">
                   avec IBMS.
-                  <span className="absolute -bottom-2 left-0 h-1 w-2/3 bg-ibms-cyan" />
+                  <span className="absolute -bottom-2 left-0 h-1 w-2/3 bg-[#8FE9FA]" />
                 </span>
               </h1>
             </Reveal>
 
             <Reveal delay={200}>
-              <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
+              <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/95 md:text-lg">
                 IBMS accompagne les jeunes, les professionnels, les
                 entrepreneurs et les organisations dans leur transformation
                 numérique à travers la formation, l’innovation et la conception

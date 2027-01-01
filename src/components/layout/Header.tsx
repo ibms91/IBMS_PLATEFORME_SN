@@ -50,7 +50,7 @@ export function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-ibms ${
           scrolled
             ? 'bg-white/95 backdrop-blur-md shadow-sm shadow-ibms-ink/5'
-            : 'bg-white/80 backdrop-blur-sm'
+            : 'bg-white'
         }`}
         onMouseLeave={handleMouseLeave}
       >
