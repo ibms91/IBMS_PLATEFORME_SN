@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLeft, ArrowRight, Check, Download, Languages, Link2, Linkedin, Pause, Play, Square } from 'lucide-react';
 import { articlePath, articles, type Article } from '@/data/site';
+import { AuthorCard } from '@/components/articles/AuthorCard';
 import { ArticleNewsletter } from '@/components/articles/ArticleNewsletter';
 import { articleExtras } from '@/data/articleExtras';
 
@@ -327,6 +328,8 @@ export function MagazineArticle({ article }: { article: Article }) {
           </Link>
         </div>
       </div>
+
+      <AuthorCard name={article.author} role={view.authorRole} lang={lang} />
 
       <ArticleNewsletter key={lang} lang={lang} source={view.title} />
 
