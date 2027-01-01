@@ -53,7 +53,7 @@ export const navItems: NavItem[] = [
       { label: 'Notre mission', num: '04', desc: 'Former, accompagner, innover, transformer.', path: '/a-propos' },
       { label: 'Nos valeurs', num: '05', desc: 'Les principes qui guident chaque action.', path: '/a-propos' },
       { label: 'Notre équipe', num: '06', desc: "Les personnes derrière l'entreprise.", path: '/equipe' },
-      { label: 'Le mot du CEO', num: '07', desc: "Découvrez la vision et les ambitions de Mohamed Ndiaye.", path: '/#mot-du-ceo' },
+      { label: 'Le mot du CEO', num: '07', desc: "Découvrez la vision et les ambitions de Mouhamed Ndiaye.", path: '/#mot-du-ceo' },
     ],
   },
   {
@@ -582,10 +582,10 @@ export type TeamMember = {
 export const team: TeamMember[] = [
   {
     num: '01',
-    name: 'Mohamed Ndiaye',
+    name: 'Mouhamed Ndiaye',
     role: 'CEO d’IBMS',
     image: images.team1,
-    bio: 'Mohamed Ndiaye pilote la vision stratégique d’IBMS et accompagne le développement de l’entreprise autour de l’informatique, de la formation et de l’innovation numérique.',
+    bio: 'Mouhamed Ndiaye pilote la vision stratégique d’IBMS et accompagne le développement de l’entreprise autour de l’informatique, de la formation et de l’innovation numérique.',
     expertise: ['Leadership', 'Stratégie', 'Innovation'],
     email: 'contact@ibms.sn',
     linkedin: 'https://www.linkedin.com',
@@ -697,7 +697,7 @@ export type Article = {
 export const articlePath = (article: Article) => `/blog/${article.slug ?? article.num}`;
 
 export const articles: Article[] = [
-  { num: "08", slug: "ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027", category: "Numérique et société", date: "31 déc. 2026", readTime: "6 min", title: "Ce que 2026 nous apprend pour mieux se comporter en 2027 : développement, affaires, société", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "IA, cybersécurité, innovation : trois leçons de l'année, des exemples de chez nous et un petit dictionnaire pour bien démarrer.", image: "https://images.pexels.com/photos/3000301/pexels-photo-3000301.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
+  { num: "08", slug: "ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027", category: "Numérique et société", date: "31 déc. 2026", readTime: "7 min", title: "Ce que 2026 nous apprend pour mieux se comporter en 2027 : développement, affaires, société", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "IA, cybersécurité, innovation : trois leçons de l'année, des exemples de chez nous et un petit dictionnaire pour bien démarrer.", image: "https://images.pexels.com/photos/3000301/pexels-photo-3000301.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "L'année se termine. Avant de souhaiter « bonne année », prenons cinq minutes pour regarder ce que 2026 nous a appris.",
     "L'intelligence artificielle est entrée dans le travail de tous les jours. Des services de l'État ont été attaqués. Et le Sénégal a misé sur ses propres technologies. Rien de tout cela ne prédit l'avenir. Mais tout cela peut nous aider à mieux décider.",
     "> On ne choisit pas ce que 2027 apportera. On choisit comment on s'y prépare.",
@@ -745,9 +745,15 @@ export const articles: Article[] = [
     "2. Affaires : note une seule chose chaque soir pendant un mois, tes ventes ou tes dépenses.",
     "3. Société : active la vérification en deux étapes sur WhatsApp et sur ton e-mail, puis aide un parent à le faire.",
     "> Celui qui commence en janvier aura déjà un mois d'avance en février.",
+    "## Et la robotique ?",
+    "Un robot, c'est une machine qui capte ce qui se passe autour d'elle, qui décide grâce à un programme, puis qui agit. L'IA donne des réponses sur un écran. Le robot, lui, peut arroser, trier ou transporter.",
+    "Au Sénégal, des jeunes s'y mettent déjà. En 2026, un concours a invité les 10 à 18 ans à construire et programmer des robots pour la sécurité alimentaire. Et pour sa première participation au World Robot Olympiad, à Singapour, le Sénégal est revenu avec une médaille de bronze.",
+    "Chez nous aussi, avec Force-n, des jeunes ont découvert la robotique par la pratique.",
+    "Imagine un petit robot qui mesure l'humidité du sol dans un champ des Niayes et qui ouvre l'eau seulement quand il le faut. Pour commencer, pas besoin d'une usine : une carte électronique, un capteur, un moteur et un peu de code suffisent pour un premier projet.",
+    "> Le robot de demain peut naître dans une salle de classe de Thiès.",
     "Et si tu veux commencer avec nous, la rentrée IBMS est le 18 janvier, à Dakar, à Thiès et en ligne.",
     "Bonne année 2027 ! Et toi, qu'est-ce que 2026 t'a appris ?",
-    "Sources : OSIRIS, 10 décembre 2026 (enquête ITC et CPCCAF sur les PME d'Afrique francophone) ; OSIRIS, 23 août 2026 (attaques et loi sur la sécurité numérique) ; APS, reprise par OSIRIS, 31 décembre 2026 (concours vocal) ; Propagated, décembre 2026 (prévision de Gartner). Moussa, Awa et la couturière sont des personnages imaginés. Photos : Pexels."
+    "Sources : OSIRIS, 10 décembre 2026 (enquête ITC et CPCCAF sur les PME d'Afrique francophone) ; OSIRIS, 23 août 2026 (attaques et loi sur la sécurité numérique) ; APS, reprise par OSIRIS, 31 décembre 2026 (concours vocal) ; Propagated, décembre 2026 (prévision de Gartner) ; Digital Business Africa, 2026 (concours de robotique) ; Ndarinfo (médaille au World Robot Olympiad). Moussa, Awa et la couturière sont des personnages imaginés. Photos : Pexels."
   ] },
   { num: "07", slug: "que-faut-il-apprendre-en-2027", category: "Métiers et compétences", date: "31 déc. 2026", readTime: "4 min", title: "Que faut-il apprendre en 2027 : les métiers qui montent et comment te préparer", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "Métiers qui montent, métiers qui reculent, compétences à acquérir : ce que disent les grands rapports, et par où commencer.", image: "https://images.pexels.com/photos/34708698/pexels-photo-34708698.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "Demain, c'est 2027. Et une question revient dans les maisons : « Qu'est-ce que je dois apprendre pour trouver du travail ? »",

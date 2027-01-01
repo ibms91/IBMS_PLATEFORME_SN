@@ -6,7 +6,7 @@
           <div>
             <img
               src="/assets/images/equipe/ndiaye-ceo.jpeg"
-              alt="Mohamed Ndiaye, CEO d'IBMS"
+              alt="Mouhamed Ndiaye, CEO d'IBMS"
               className="w-full max-w-md mx-auto h-[480px] object-cover object-top rounded-2xl shadow-xl"
             />
           </div>
@@ -21,7 +21,7 @@
             </h2>
 
             <h3 className="text-xl font-semibold text-gray-800">
-              Mohamed Ndiaye
+              Mouhamed Ndiaye
             </h3>
             <p className="text-blue-600 mb-6">CEO – IBMS</p>
 
@@ -55,7 +55,7 @@
             </div>
 
             <div className="mt-8 border-l-4 border-blue-600 pl-4">
-              <p className="font-bold text-gray-900">Mohamed Ndiaye</p>
+              <p className="font-bold text-gray-900">Mouhamed Ndiaye</p>
               <p className="text-sm text-gray-500">CEO – IBMS</p>
             </div>
           </div>
