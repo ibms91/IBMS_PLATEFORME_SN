@@ -698,7 +698,7 @@ export const articlePath = (article: Article) => `/blog/${article.slug ?? articl
 
 export const articles: Article[] = [
   { num: "08", slug: "ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027", category: "Numérique et société", date: "31 déc. 2026", readTime: "7 min", title: "Ce que 2026 nous apprend pour mieux se comporter en 2027 : développement, affaires, société", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "IA, cybersécurité, innovation : trois leçons de l'année, des exemples de chez nous et un petit dictionnaire pour bien démarrer.", image: "https://images.pexels.com/photos/3000301/pexels-photo-3000301.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
-    "L'année se termine. Avant de souhaiter « bonne année », prenons cinq minutes pour regarder ce que 2026 nous a appris.",
+    "Nous nous sommes souhaité une bonne année. Prenons maintenant cinq minutes pour regarder ce que 2026 nous a appris.",
     "L'intelligence artificielle est entrée dans le travail de tous les jours. Des services de l'État ont été attaqués. Le Sénégal a misé sur ses propres technologies. Et des robots à forme humaine ont commencé à entrer dans les usines. Rien de tout cela ne prédit l'avenir. Mais tout cela peut nous aider à mieux décider.",
     "> On ne choisit pas ce que 2027 apportera. On choisit comment on s'y prépare.",
     "## Ce que 2026 nous a montré",

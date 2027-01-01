@@ -73,7 +73,7 @@ Happy New Year 2027! What did 2026 teach you?
       authorRole: 'CEO, IBMS',
       excerpt: 'AI, cybersecurity, innovation: three lessons from the year, examples from home and a small dictionary to start well.',
       content: [
-        'The year is ending. Before we say "Happy New Year", let\'s take five minutes to look at what 2026 taught us.',
+        'We have wished each other a happy new year. Now let\'s take five minutes to look at what 2026 taught us.',
         'Artificial intelligence became part of everyday work. Government services were attacked. Senegal bet on its own technologies. And human-shaped robots began to enter factories. None of this predicts the future. But all of it can help us decide better.',
         "> We don't choose what 2027 will bring. We choose how we prepare for it.",
         '## What 2026 showed us',
