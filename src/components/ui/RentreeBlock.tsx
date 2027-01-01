@@ -26,7 +26,7 @@ export function RentreeBlock({ variant = 'dark', className = '' }: RentreeBlockP
               Inscriptions ouvertes
             </span>
             <p className="mt-2 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
-              Rentrée le <span className="text-ibms-cyanLight">18 janvier 2027</span>
+              Rentrée le <span className="text-[#A9F0FC]">18 janvier 2027</span>
             </p>
           </div>
         </div>
