@@ -13,12 +13,18 @@ export type ArticleTranslation = {
 export type ArticleExtras = {
   en?: ArticleTranslation;
   linkedin?: { fr: string; en?: string };
+  // PDF rangés dans public/articles, chargés seulement quand on clique.
+  pdf?: { fr?: string; en?: string };
 };
 
 const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
 
 export const articleExtras: Record<string, ArticleExtras> = {
   'ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027': {
+    pdf: {
+      fr: '/articles/ibms-lecons-2026.pdf',
+      en: '/articles/ibms-lessons-2026-en.pdf',
+    },
     linkedin: {
       fr: `En Afrique francophone, ce qui freine le plus les entreprises face à l'IA, ce n'est pas le prix. C'est le manque de compétences.
 

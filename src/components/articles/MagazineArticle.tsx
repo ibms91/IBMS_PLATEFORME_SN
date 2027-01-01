@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Reveal } from '@/components/ui/Reveal';
-import { ArrowLeft, ArrowRight, Check, Languages, Link2, Linkedin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Download, Languages, Link2, Linkedin, Pause, Play, Square } from 'lucide-react';
 import { articlePath, articles, type Article } from '@/data/site';
+import { ArticleNewsletter } from '@/components/articles/ArticleNewsletter';
 import { articleExtras } from '@/data/articleExtras';
 
 const IMAGE = /^!\[(.*?)\]\((.*)\)$/;
@@ -18,8 +19,8 @@ const fr = (text: string) => text.replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/
 type Lang = 'fr' | 'en';
 
 const labels = {
-  fr: { by: 'Par', read: 'de lecture', copy: 'Copier le lien', copied: 'Lien copié', courses: 'Voir les formations IBMS', back: 'Retour au blog', next: 'À lire ensuite', other: 'Read in English', linkedin: "Résumé copié. S'il n'apparaît pas dans LinkedIn, il suffit de le coller." },
-  en: { by: 'By', read: 'read', copy: 'Copy link', copied: 'Link copied', courses: 'See IBMS courses', back: 'Back to the blog', next: 'Read next (in French)', other: 'Lire en français', linkedin: 'Summary copied. If it does not appear in LinkedIn, just paste it.' },
+  fr: { by: 'Par', read: 'de lecture', copy: 'Copier le lien', copied: 'Lien copié', courses: 'Voir les formations IBMS', back: 'Retour au blog', next: 'Articles liés', other: 'Read in English', listen: "Écouter l'article", pause: 'Pause', resume: 'Reprendre', stop: 'Arrêter', noVoice: "La lecture ne marche pas sur ce navigateur. Essaie avec Chrome ou Safari.", download: 'Télécharger (PDF)', linkedin: "Résumé copié. S'il n'apparaît pas dans LinkedIn, il suffit de le coller." },
+  en: { by: 'By', read: 'read', copy: 'Copy link', copied: 'Link copied', courses: 'See IBMS courses', back: 'Back to the blog', next: 'Related articles (in French)', other: 'Lire en français', listen: 'Listen to the article', pause: 'Pause', resume: 'Resume', stop: 'Stop', noVoice: 'Audio does not work in this browser. Try Chrome or Safari.', download: 'Download (PDF)', linkedin: 'Summary copied. If it does not appear in LinkedIn, just paste it.' },
 };
 
 // Les espaces insécables ne concernent que le français.
@@ -108,6 +109,93 @@ function Progress() {
   return <div className="fixed left-0 top-0 z-[55] h-1 w-full origin-left bg-ibms-cyanLight" style={{ transform: `scaleX(${value})` }} aria-hidden="true" />;
 }
 
+// Texte lu à voix haute : sans les images, les sources ni les signes de mise en page.
+// Découpé en phrases, car certains navigateurs coupent les longues lectures.
+function spoken(title: string, excerpt: string, content: string[]) {
+  return [title, excerpt, ...content.filter((text) => !IMAGE.test(text) && !/^Sources? ?: /.test(text))]
+    .map((text) => text.replace(/^(## |> )/, '').replace(/^(\d)\. /, '$1, '))
+    .flatMap((text) => text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+|$)[»"]?\s*/g) ?? [text])
+    .map((text) => text.trim())
+    .filter((text) => /[\p{L}\d]/u.test(text));
+}
+
+// La voix est celle du téléphone ou de l'ordinateur : gratuite, sans fichier à charger.
+function Listen({ parts, lang }: { parts: string[]; lang: Lang }) {
+  const [state, setState] = useState<'idle' | 'playing' | 'paused' | 'error'>('idle');
+  const position = useRef(0);
+  const run = useRef(0);
+  const t = labels[lang];
+  const button = 'inline-flex h-11 items-center gap-2 rounded-full border border-ibms-ink/20 px-4 text-sm font-semibold text-ibms-ink transition-colors hover:border-ibms-blue hover:text-ibms-blue';
+
+  const halt = () => {
+    run.current += 1;
+    window.speechSynthesis?.cancel();
+  };
+  useEffect(() => {
+    window.speechSynthesis?.getVoices();
+    return () => {
+      run.current += 1;
+      window.speechSynthesis?.cancel();
+    };
+  }, []);
+
+  const speak = (id: number) => {
+    if (id !== run.current) return;
+    if (position.current >= parts.length) {
+      position.current = 0;
+      setState('idle');
+      return;
+    }
+    const sentence = new SpeechSynthesisUtterance(parts[position.current]);
+    sentence.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
+    const voice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang));
+    if (voice) sentence.voice = voice;
+    sentence.onend = () => {
+      if (id !== run.current) return;
+      position.current += 1;
+      speak(id);
+    };
+    sentence.onerror = () => {
+      if (id === run.current) setState('error');
+    };
+    window.speechSynthesis.speak(sentence);
+  };
+  const play = () => {
+    if (!('speechSynthesis' in window)) {
+      setState('error');
+      return;
+    }
+    halt();
+    setState('playing');
+    speak(run.current);
+  };
+  // La pause reprend au début de la phrase : c'est plus fiable sur Android.
+  const pause = () => {
+    halt();
+    setState('paused');
+  };
+  const stop = () => {
+    halt();
+    position.current = 0;
+    setState('idle');
+  };
+
+  return (
+    <>
+      <button type="button" className={button} onClick={state === 'playing' ? pause : play}>
+        {state === 'playing' ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        {state === 'playing' ? t.pause : state === 'paused' ? t.resume : t.listen}
+      </button>
+      {(state === 'playing' || state === 'paused') && (
+        <button type="button" className={button} onClick={stop}>
+          <Square className="h-4 w-4" />{t.stop}
+        </button>
+      )}
+      {state === 'error' && <p role="status" className="w-full text-sm text-ibms-slate">{t.noVoice}</p>}
+    </>
+  );
+}
+
 function Share({ article, title, lang, post }: { article: Article; title: string; lang: Lang; post?: string }) {
   const [copied, setCopied] = useState(false);
   const [postCopied, setPostCopied] = useState(false);
@@ -160,7 +248,11 @@ export function MagazineArticle({ article }: { article: Article }) {
 
   const { main, sub } = splitTitle(view.title);
   const images = view.content.filter((t) => IMAGE.test(t));
-  const others = articles.filter((a) => a.num !== article.num).slice(0, 3);
+  // Même rubrique d'abord, puis les plus récents.
+  const others = articles
+    .filter((a) => a.num !== article.num)
+    .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category))
+    .slice(0, 3);
 
   return (
     <article lang={lang} className="bg-white pt-[13.9rem] sm:pt-[14.65rem]">
@@ -181,7 +273,7 @@ export function MagazineArticle({ article }: { article: Article }) {
               <Languages className="h-4 w-4" />{t.other}
             </button>
           )}
-          <p className="mb-5 text-sm font-bold text-ibms-blue md:text-base">{view.category}</p>
+          <p className="mb-5 text-sm font-bold text-ibms-blue md:text-base">{view.category}<span className="font-normal text-ibms-slate"> · {view.readTime} {t.read}</span></p>
           <h1 className="text-balance font-serif text-[clamp(2.9rem,5.9vw,6.25rem)] leading-[0.96] tracking-[-0.02em] text-ibms-ink">
             {main}
             {sub && <span className="sr-only"> : </span>}
@@ -196,9 +288,21 @@ export function MagazineArticle({ article }: { article: Article }) {
           <div>
             <p className="text-base font-bold text-ibms-ink">{t.by} {article.author}</p>
             {view.authorRole && <p className="text-base text-ibms-ink">{view.authorRole}</p>}
-            <p className="mt-0.5 text-sm text-ibms-slate">{view.date}, {view.readTime} {t.read}</p>
+            <p className="mt-0.5 text-sm text-ibms-slate">{view.date}</p>
           </div>
           <Share key={lang} article={article} title={view.title} lang={lang} post={extras?.linkedin?.[lang]} />
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <Listen key={lang} parts={spoken(view.title, view.excerpt, view.content)} lang={lang} />
+          {extras?.pdf?.[lang] && (
+            <a
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-ibms-ink/20 px-4 text-sm font-semibold text-ibms-ink transition-colors hover:border-ibms-blue hover:text-ibms-blue"
+              href={extras.pdf[lang]}
+              download
+            >
+              <Download className="h-4 w-4" />{t.download}
+            </a>
+          )}
         </div>
       </div>
 
@@ -223,6 +327,8 @@ export function MagazineArticle({ article }: { article: Article }) {
           </Link>
         </div>
       </div>
+
+      <ArticleNewsletter key={lang} lang={lang} source={view.title} />
 
       {others.length > 0 && (
         <section className="border-t border-ibms-ink/15 bg-ibms-cream py-16 md:py-24">
