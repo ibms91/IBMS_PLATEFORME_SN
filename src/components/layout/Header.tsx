@@ -55,7 +55,10 @@ export function Header() {
         onMouseLeave={handleMouseLeave}
       >
         {/* Bandeau rentrée : inscription Tally */}
-        <div className="bg-[#183C78] text-white">
+        <div
+          className="text-white"
+          style={{ background: 'radial-gradient(circle at 28% 46%, #1E84C6 0, #183C78 38%, #0a1f4d 74%)' }}
+        >
           <div className="container-ibms flex items-center justify-center gap-3 py-2.5 sm:gap-5 sm:py-3">
             <span className="hidden shrink-0 rounded-full bg-ibms-cyan px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-ibms-navy sm:inline-flex">
               Rentrée 2027
@@ -63,7 +66,7 @@ export function Header() {
             <span className="text-base font-extrabold leading-tight sm:text-xl">
               <span className="sm:hidden">Rentrée : 18 janv. 2027</span>
               <span className="hidden sm:inline">
-                Rentrée le <span className="text-ibms-cyanLight">18 janvier 2027</span> · Inscriptions ouvertes
+                Rentrée le <span className="text-[#A9F0FC]">18 janvier 2027</span> · Inscriptions ouvertes
               </span>
             </span>
             <a
