@@ -264,22 +264,22 @@ export function MagazineArticle({ article }: { article: Article }) {
         <div className="relative order-2 aspect-[4/5] overflow-hidden bg-ibms-veil sm:aspect-[16/11] lg:aspect-auto">
           <img src={photo(article.image, 1600)} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />
         </div>
-        <div className="flex flex-col justify-center bg-[#183C78] px-5 py-9 text-white md:px-10 md:py-12 lg:px-14 lg:py-14 xl:px-20">
+        <div className="flex flex-col justify-center px-5 py-9 md:px-10 md:py-12 lg:px-14 lg:py-14 xl:px-20">
           {extras?.en && (
             <button
               type="button"
               lang={lang === 'fr' ? 'en' : 'fr'}
               onClick={() => setParams(lang === 'fr' ? { lang: 'en' } : {}, { replace: true, preventScrollReset: true })}
-              className="mb-7 inline-flex h-11 items-center gap-2 self-start rounded-full bg-white px-5 text-sm font-semibold text-[#183C78] transition-opacity hover:opacity-90"
+              className="mb-7 inline-flex h-11 items-center gap-2 self-start rounded-full bg-ibms-blue px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
               <Languages className="h-4 w-4" />{t.other}
             </button>
           )}
-          <p className="mb-5 text-base font-bold text-white">{view.category}<span className="font-normal text-white/85"> · {view.readTime} {t.read}</span></p>
-          <h1 className="text-balance font-sans text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-white sm:text-[3.25rem] lg:text-[clamp(2.75rem,3.7vw,4.25rem)]">
+          <p className="mb-5 text-base font-bold text-ibms-blue">{view.category}<span className="font-normal text-ibms-slate"> · {view.readTime} {t.read}</span></p>
+          <h1 className="text-balance font-sans text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-ibms-ink sm:text-[3.25rem] lg:text-[clamp(2.75rem,3.7vw,4.25rem)]">
             {main}
             {sub && <span className="sr-only"> : </span>}
-            {sub && <span className="mt-5 block text-[1.5rem] font-bold leading-[1.2] tracking-normal text-ibms-cyanLight sm:text-[1.875rem] lg:mt-7">{sub}</span>}
+            {sub && <span className="mt-5 block text-[1.5rem] font-bold leading-[1.2] tracking-normal text-ibms-blue sm:text-[1.875rem] lg:mt-7">{sub}</span>}
           </h1>
         </div>
       </header>
