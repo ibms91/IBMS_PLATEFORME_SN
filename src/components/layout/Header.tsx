@@ -39,6 +39,13 @@ export function Header() {
 
   const activeItem = navItems.find((n) => n.label === openMenu);
 
+  // Ferme le menu ; si la page est déjà ouverte, remonte en haut pour que le clic se voie.
+  const openPage = (path: string) => {
+    setMobileOpen(false);
+    setOpenMenu(null);
+    if (location.pathname === path) window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavClick = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
     navigate(path);
@@ -96,6 +103,7 @@ export function Header() {
                 >
                   <Link
                     to={item.href}
+                    onClick={() => openPage(item.href)}
                     className={`nav-link flex items-center gap-1 whitespace-nowrap px-1.5 2xl:px-2 py-2 text-[13px] 2xl:text-sm rounded-lg transition-all duration-300 ${
                       openMenu === item.label ? 'text-ibms-blue bg-ibms-light/50' : ''
                     }`}
@@ -203,7 +211,17 @@ export function Header() {
         <nav className="px-5 py-6 overflow-y-auto h-[calc(100vh-65px)]" aria-label="Navigation mobile">
           {navItems.map((item, idx) => (
             <div key={item.label} className="border-b border-ibms-veil">
-              <button
+              {!item.children && (
+                <Link
+                  to={item.href}
+                  onClick={() => openPage(item.href)}
+                  className="flex w-full items-center gap-3 py-4 text-left"
+                >
+                  <span className="label text-ibms-slate">{String(idx + 1).padStart(2, '0')}</span>
+                  <span className="text-base font-semibold text-ibms-ink">{item.label}</span>
+                </Link>
+              )}
+              {item.children && <button
                 className="flex w-full items-center justify-between py-4 text-left"
                 onClick={() => setMobileSubmenu(mobileSubmenu === item.label ? null : item.label)}
                 aria-expanded={mobileSubmenu === item.label}
@@ -212,13 +230,11 @@ export function Header() {
                   <span className="label text-ibms-slate">{String(idx + 1).padStart(2, '0')}</span>
                   <span className="text-base font-semibold text-ibms-ink">{item.label}</span>
                 </span>
-                {item.children && (
-                  <Plus
-                    className={`h-4 w-4 text-ibms-slate transition-transform duration-300 ${mobileSubmenu === item.label ? 'rotate-45' : ''}`}
-                    strokeWidth={2}
-                  />
-                )}
-              </button>
+                <Plus
+                  className={`h-4 w-4 text-ibms-slate transition-transform duration-300 ${mobileSubmenu === item.label ? 'rotate-45' : ''}`}
+                  strokeWidth={2}
+                />
+              </button>}
 
               {item.children && mobileSubmenu === item.label && (
                 <div className="pb-4 pl-12 space-y-3">
