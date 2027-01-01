@@ -55,7 +55,7 @@ export function Header() {
         onMouseLeave={handleMouseLeave}
       >
         {/* Bandeau rentrée : inscription Tally */}
-        <div className="bg-gradient-to-r from-ibms-navy via-ibms-blue to-ibms-navy text-white">
+        <div className="bg-[#183C78] text-white">
           <div className="container-ibms flex items-center justify-center gap-3 py-2.5 sm:gap-5 sm:py-3">
             <span className="hidden shrink-0 rounded-full bg-ibms-cyan px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-ibms-navy sm:inline-flex">
               Rentrée 2027
