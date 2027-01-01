@@ -248,6 +248,7 @@ export function MagazineArticle({ article }: { article: Article }) {
   const t = labels[lang];
 
   const { main, sub } = splitTitle(view.title);
+  const summary = splitTitle(view.excerpt);
   const images = view.content.filter((t) => IMAGE.test(t));
   // Même rubrique d'abord, puis les plus récents.
   const others = articles
@@ -259,32 +260,35 @@ export function MagazineArticle({ article }: { article: Article }) {
     <article lang={lang} className="bg-white pt-[13.9rem] sm:pt-[14.65rem]">
       <Progress />
 
-      <header className="lg:grid lg:min-h-[max(38rem,calc(100svh-14.65rem))] lg:grid-cols-2">
-        <div className="relative aspect-[4/5] overflow-hidden bg-ibms-veil sm:aspect-[16/11] lg:order-2 lg:aspect-auto">
+      <header className="flex flex-col lg:grid lg:min-h-[max(38rem,calc(100svh-14.65rem))] lg:grid-cols-2">
+        <div className="relative order-2 aspect-[4/5] overflow-hidden bg-ibms-veil sm:aspect-[16/11] lg:aspect-auto">
           <img src={photo(article.image, 1600)} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />
         </div>
-        <div className="flex flex-col justify-center px-5 pb-2 pt-9 md:px-10 lg:px-14 lg:py-14 xl:px-20">
+        <div className="flex flex-col justify-center bg-[#183C78] px-5 py-9 text-white md:px-10 md:py-12 lg:px-14 lg:py-14 xl:px-20">
           {extras?.en && (
             <button
               type="button"
               lang={lang === 'fr' ? 'en' : 'fr'}
               onClick={() => setParams(lang === 'fr' ? { lang: 'en' } : {}, { replace: true, preventScrollReset: true })}
-              className="mb-7 inline-flex h-11 items-center gap-2 self-start rounded-full bg-ibms-blue px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              className="mb-7 inline-flex h-11 items-center gap-2 self-start rounded-full bg-white px-5 text-sm font-semibold text-[#183C78] transition-opacity hover:opacity-90"
             >
               <Languages className="h-4 w-4" />{t.other}
             </button>
           )}
-          <p className="mb-5 text-sm font-bold text-ibms-blue md:text-base">{view.category}<span className="font-normal text-ibms-slate"> · {view.readTime} {t.read}</span></p>
-          <h1 className="text-balance font-serif text-[clamp(2.9rem,5.9vw,6.25rem)] leading-[0.96] tracking-[-0.02em] text-ibms-ink">
+          <p className="mb-5 text-base font-bold text-white">{view.category}<span className="font-normal text-white/85"> · {view.readTime} {t.read}</span></p>
+          <h1 className="text-balance font-sans text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.02em] text-white sm:text-[3.25rem] lg:text-[clamp(2.75rem,3.7vw,4.25rem)]">
             {main}
             {sub && <span className="sr-only"> : </span>}
-            {sub && <span className="mt-5 block text-[clamp(1.6rem,2.5vw,2.5rem)] italic leading-[1.1] tracking-normal text-ibms-blue lg:mt-7">{sub}</span>}
+            {sub && <span className="mt-5 block text-[1.5rem] font-bold leading-[1.2] tracking-normal text-ibms-cyanLight sm:text-[1.875rem] lg:mt-7">{sub}</span>}
           </h1>
         </div>
       </header>
 
       <div className={`${column} pb-12 pt-8 md:pb-16 lg:pt-20`}>
-        <p className="text-pretty font-serif text-[1.75rem] leading-[1.22] text-ibms-ink md:text-[2.25rem] md:leading-[1.2]">{typo(view.excerpt, lang)}</p>
+        <p className="text-pretty font-serif text-[1.75rem] leading-[1.22] text-ibms-ink md:text-[2.25rem] md:leading-[1.2]">
+          {summary.sub && <strong className="mb-4 block font-sans text-[1.875rem] font-extrabold leading-[1.15] tracking-[-0.01em] text-ibms-blue md:text-[2.75rem]">{typo(summary.main, lang)}<span className="sr-only"> : </span></strong>}
+          {typo(summary.sub || summary.main, lang)}
+        </p>
         <div className="mt-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-t border-ibms-ink/15 pt-6">
           <div>
             <p className="text-base font-bold text-ibms-ink">{t.by} {article.author}</p>
