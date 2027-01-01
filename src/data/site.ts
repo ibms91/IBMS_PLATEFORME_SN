@@ -709,7 +709,7 @@ export const articles: Article[] = [
     "## Développement : apprends avant d'en avoir besoin",
     "Puisque ce sont les compétences qui manquent, c'est là que tu peux prendre de l'avance. Pas besoin de tout savoir. Il faut une compétence, une vraie, et un projet pour la montrer.",
     "Prenons un exemple. Moussa vient d'avoir son bac. Chaque soir, il passe trente minutes à apprendre à faire des tableaux avec un tableur. En février, il propose à la boutique du quartier de suivre ses stocks. Il n'a pas encore de diplôme dans ce domaine, mais il a déjà quelque chose à montrer.",
-    "![Deux jeunes apprennent ensemble devant un ordinateur](https://images.pexels.com/photos/30678594/pexels-photo-30678594.jpeg?auto=compress&cs=tinysrgb&w=1200)",
+    "![Un jeune homme cherche la solution avec son équipe, ordinateur en main](https://images.pexels.com/photos/6490592/pexels-photo-6490592.jpeg?auto=compress&cs=tinysrgb&w=1200)",
     "Les outils viennent du monde entier : ChatGPT, Claude, Gemini, Canva, Google Sheets. Les problèmes à résoudre, eux, sont ici. C'est ce mélange qui fait ta force.",
     "> L'outil vient d'ailleurs. L'idée peut venir de ton quartier.",
     "## Affaires : note, regarde, décide",

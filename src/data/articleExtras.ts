@@ -84,7 +84,7 @@ Happy New Year 2027! What did 2026 teach you?
         '## Personal growth: learn before you need it',
         "Since skills are what is missing, that is where you can get ahead. You don't need to know everything. You need one skill, a real one, and a project to show it.",
         "Take an example. Moussa has just passed his baccalauréat. Every evening, he spends thirty minutes learning to build tables in a spreadsheet. In February, he offers to track the stock of his neighbourhood shop. He has no diploma in the field yet, but he already has something to show.",
-        `![Two young people learning together in front of a computer](${pexels(30678594)})`,
+        `![A young man working out a problem with his team, laptop in hand](${pexels(6490592)})`,
         'The tools come from all over the world: ChatGPT, Claude, Gemini, Canva, Google Sheets. The problems to solve are right here. That mix is your strength.',
         '> The tool comes from elsewhere. The idea can come from your neighbourhood.',
         '## Business: write it down, look, decide',
