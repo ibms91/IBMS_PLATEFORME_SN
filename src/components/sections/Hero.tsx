@@ -12,8 +12,8 @@ import { SafeRobot } from '@/components/3d/SafeRobot';
 // Chatbot temporairement désactivé :
 // import { IBMSChatbot } from '@/components/sections/IBMSChatbot';
 
-// Bleu vif de l'accueil : plus profond derrière le texte, plus clair derrière le robot.
-const FOND = 'linear-gradient(120deg, #0E4C9A 0%, #1570C4 48%, #12A5CF 100%)';
+// Même dégradé que la section « Les métiers du numérique ».
+const FOND = 'radial-gradient(circle at 28% 46%, #1E84C6 0, #183C78 38%, #0a1f4d 74%)';
 
 const buttonClass =
   "flex h-14 min-w-0 flex-1 basis-[180px] items-center justify-between gap-2 rounded-xl bg-white px-4 text-sm font-bold text-[#143C78] shadow-lg shadow-blue-950/20 transition-all duration-300 hover:bg-[#EAF4FB] hover:-translate-y-1";
