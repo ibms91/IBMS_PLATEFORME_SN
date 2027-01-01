@@ -699,8 +699,8 @@ export const articlePath = (article: Article) => `/blog/${article.slug ?? articl
 export const articles: Article[] = [
   { num: "09", slug: "lia-en-wolof-et-en-pulaar-comment-elle-peut-nous-profiter", category: "Intelligence artificielle", date: "2 janv. 2027", readTime: "6 min", title: "L'IA en wolof et en pulaar : comment elle peut nous profiter", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "Santé, école, commerce, agriculture : ce que change une technologie qui parle enfin nos langues.", image: "https://images.pexels.com/photos/5945237/pexels-photo-5945237.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "Mame Diarra a soixante ans. Elle parle un wolof magnifique, mais elle ne lit pas le français. Quand elle reçoit une ordonnance, elle attend que son petit-fils rentre de l'école pour la comprendre.",
-    "Maintenant, imagine qu'elle pose la question à son téléphone, en wolof, et que le téléphone lui réponde en wolof. Ce n'est plus un rêve lointain. Au Sénégal, des équipes y travaillent déjà.",
     "Elle n'est pas seule. En 2021, l'agence de la statistique comptait près d'une personne sur deux qui ne savait ni lire ni écrire, et plus de six sur dix à la campagne. Pour elles, la voix est la porte la plus simple vers le numérique.",
+    "Maintenant, imagine qu'elle pose la question à son téléphone, en wolof, et que le téléphone lui réponde en wolof. Ce n'est plus un rêve lointain. Au Sénégal, des équipes y travaillent déjà.",
     "> Une technologie qui ne parle pas ta langue te laisse à la porte.",
     "## Kiriku, une IA née au Sénégal",
     "Retiens ce nom : Kiriku. C'est une famille de modèles d'IA développée au Sénégal par AI Hub Senegal, avec le ministère chargé du Numérique et l'Ambassade de France. Les linguistes du Centre de linguistique appliquée de Dakar y ont travaillé.",

@@ -38,8 +38,8 @@ export const articleExtras: Record<string, ArticleExtras> = {
       "excerpt": "Health, school, trade, farming: what changes when technology finally speaks our languages.",
       "content": [
         "Mame Diarra is sixty. She speaks beautiful Wolof, but she does not read French. When she receives a prescription, she waits for her grandson to come home from school to understand it.",
-        "Now imagine that she asks her phone, in Wolof, and that the phone answers in Wolof. It is no longer a distant dream. In Senegal, teams are already working on it.",
         "She is not alone. In 2021, the national statistics agency counted nearly one person in two who could not read or write, and more than six in ten in rural areas. For them, voice is the simplest door into the digital world.",
+        "Now imagine that she asks her phone, in Wolof, and that the phone answers in Wolof. It is no longer a distant dream. In Senegal, teams are already working on it.",
         "> A technology that does not speak your language leaves you at the door.",
         "## Kiriku, an AI born in Senegal",
         "Remember this name: Kiriku. It is a family of AI models developed in Senegal by AI Hub Senegal, with the ministry in charge of digital affairs and the French Embassy. Linguists from the Centre for Applied Linguistics in Dakar worked on it.",
