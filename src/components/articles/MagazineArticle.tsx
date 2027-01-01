@@ -20,8 +20,8 @@ const fr = (text: string) => text.replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/
 type Lang = 'fr' | 'en';
 
 const labels = {
-  fr: { by: 'Par', read: 'de lecture', copy: 'Copier le lien', copied: 'Lien copié', courses: 'Voir les formations IBMS', back: 'Retour au blog', next: 'Articles liés', other: 'Read in English', listen: "Écouter l'article", pause: 'Pause', resume: 'Reprendre', stop: 'Arrêter', noVoice: "La lecture ne marche pas sur ce navigateur. Essaie avec Chrome ou Safari.", download: 'Télécharger (PDF)', linkedin: "Résumé copié. S'il n'apparaît pas dans LinkedIn, il suffit de le coller." },
-  en: { by: 'By', read: 'read', copy: 'Copy link', copied: 'Link copied', courses: 'See IBMS courses', back: 'Back to the blog', next: 'Related articles (in French)', other: 'Lire en français', listen: 'Listen to the article', pause: 'Pause', resume: 'Resume', stop: 'Stop', noVoice: 'Audio does not work in this browser. Try Chrome or Safari.', download: 'Download (PDF)', linkedin: 'Summary copied. If it does not appear in LinkedIn, just paste it.' },
+  fr: { by: 'Par', read: 'de lecture', copy: 'Copier le lien', copied: 'Lien copié', courses: 'Voir les formations IBMS', back: 'Retour au blog', next: 'Articles liés', other: 'Read in English', listen: "Écouter l'article", pause: 'Pause', resume: 'Reprendre', stop: 'Arrêter', noVoice: "La lecture ne marche pas sur ce navigateur. Essaie avec Chrome ou Safari.", download: "Télécharger l'article (PDF)", linkedin: "Résumé copié. S'il n'apparaît pas dans LinkedIn, il suffit de le coller." },
+  en: { by: 'By', read: 'read', copy: 'Copy link', copied: 'Link copied', courses: 'See IBMS courses', back: 'Back to the blog', next: 'Related articles (in French)', other: 'Lire en français', listen: 'Listen to the article', pause: 'Pause', resume: 'Resume', stop: 'Stop', noVoice: 'Audio does not work in this browser. Try Chrome or Safari.', download: 'Download the article (PDF)', linkedin: 'Summary copied. If it does not appear in LinkedIn, just paste it.' },
 };
 
 // Les espaces insécables ne concernent que le français.
@@ -299,7 +299,7 @@ export function MagazineArticle({ article }: { article: Article }) {
             <a
               className="inline-flex h-11 items-center gap-2 rounded-full border border-ibms-ink/20 px-4 text-sm font-semibold text-ibms-ink transition-colors hover:border-ibms-blue hover:text-ibms-blue"
               href={extras.pdf[lang]}
-              download
+              download={`${main.replace(/[\\/:*?"<>|]/g, '').trim()}.pdf`}
             >
               <Download className="h-4 w-4" />{t.download}
             </a>
