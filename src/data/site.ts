@@ -699,7 +699,7 @@ export const articlePath = (article: Article) => `/blog/${article.slug ?? articl
 export const articles: Article[] = [
   { num: "08", slug: "ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027", category: "Numérique et société", date: "31 déc. 2026", readTime: "7 min", title: "Ce que 2026 nous apprend pour mieux se comporter en 2027 : développement, affaires, société", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "IA, cybersécurité, innovation : trois leçons de l'année, des exemples de chez nous et un petit dictionnaire pour bien démarrer.", image: "https://images.pexels.com/photos/3000301/pexels-photo-3000301.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "L'année se termine. Avant de souhaiter « bonne année », prenons cinq minutes pour regarder ce que 2026 nous a appris.",
-    "L'intelligence artificielle est entrée dans le travail de tous les jours. Des services de l'État ont été attaqués. Et le Sénégal a misé sur ses propres technologies. Rien de tout cela ne prédit l'avenir. Mais tout cela peut nous aider à mieux décider.",
+    "L'intelligence artificielle est entrée dans le travail de tous les jours. Des services de l'État ont été attaqués. Le Sénégal a misé sur ses propres technologies. Et des robots à forme humaine ont commencé à entrer dans les usines. Rien de tout cela ne prédit l'avenir. Mais tout cela peut nous aider à mieux décider.",
     "> On ne choisit pas ce que 2027 apportera. On choisit comment on s'y prépare.",
     "## Ce que 2026 nous a montré",
     "L'IA d'abord. Une enquête a interrogé 4 398 entreprises dans 20 pays d'Afrique francophone, dont le Sénégal. Environ une sur trois utilise l'IA. Elles s'en servent surtout pour vendre et communiquer.",
@@ -731,6 +731,11 @@ export const articles: Article[] = [
     "Il y aura plus d'IA, et plus de tri. Dans l'enquête, 62 % des entreprises qui l'utilisent veulent augmenter leurs dépenses. Mais le cabinet Gartner prévoit que plus de 40 % des projets d'agents IA seront abandonnés d'ici fin 2027. Un projet sans besoin clair ne tient pas.",
     "Les attaques viseront aussi les plus petits. Une boutique ou une école garde des noms, des numéros et des paiements. C'est assez pour intéresser un escroc.",
     "Les outils se rapprocheront de nous. Si les projets vocaux aboutissent, parler à un service numérique dans sa langue deviendra plus courant.",
+    "Et les robots arrivent parmi nous. Plus de cinq millions de robots travaillent déjà dans les usines du monde. Des robots à forme humaine commencent à les rejoindre : un cabinet en prévoit 90 000 livrés en 2027, même s'il vient de baisser son chiffre.",
+    "Peut-être qu'un jour, nous les croiserons au travail ou dans la rue, comme une nouvelle espèce parmi les hommes. L'image fait rêver, et elle fait un peu peur. Mais un robot reste une machine : c'est à nous de décider ce qu'on lui confie.",
+    "Au Sénégal, des jeunes s'y préparent déjà. En 2026, un concours a invité les 10 à 18 ans à construire et programmer des robots pour la sécurité alimentaire. Pour sa première participation au World Robot Olympiad, à Singapour, le Sénégal est revenu avec une médaille de bronze. Et chez nous, avec Force-n, des jeunes ont découvert la robotique par la pratique.",
+    "Imagine un petit robot qui mesure l'humidité du sol dans un champ des Niayes et qui ouvre l'eau seulement quand il le faut. Pas besoin d'une usine pour commencer : une carte électronique, un capteur, un moteur et un peu de code suffisent pour un premier projet.",
+    "> Le robot de demain peut naître dans une salle de classe de Thiès.",
     "## Petit dictionnaire pour bien démarrer",
     "1. IA : un programme qui écrit, traduit, classe ou crée des images à partir d'exemples. Tu peux lui faire préparer la description d'un produit à vendre.",
     "2. Prompt : la consigne que tu donnes à une IA. « Écris une annonce de 50 mots pour mes jus de bissap à Dakar. »",
@@ -740,20 +745,15 @@ export const articles: Article[] = [
     "6. Double vérification : une deuxième preuve demandée en plus du mot de passe, comme le code PIN de WhatsApp.",
     "7. Rançongiciel : un logiciel qui bloque tes fichiers et réclame de l'argent. Une école ne peut plus ouvrir ses listes d'élèves.",
     "8. Sauvegarde : une copie de tes fichiers, gardée ailleurs. Même un cahier de ventes photographié, c'est déjà un début.",
+    "9. Robot : une machine qui capte ce qui se passe autour d'elle, décide grâce à un programme, puis agit. Il peut arroser, trier ou transporter.",
     "## Trois décisions à prendre dès janvier",
     "1. Développement : choisis une compétence et donne-lui trente minutes par jour.",
     "2. Affaires : note une seule chose chaque soir pendant un mois, tes ventes ou tes dépenses.",
     "3. Société : active la vérification en deux étapes sur WhatsApp et sur ton e-mail, puis aide un parent à le faire.",
     "> Celui qui commence en janvier aura déjà un mois d'avance en février.",
-    "## Et la robotique ?",
-    "Un robot, c'est une machine qui capte ce qui se passe autour d'elle, qui décide grâce à un programme, puis qui agit. L'IA donne des réponses sur un écran. Le robot, lui, peut arroser, trier ou transporter.",
-    "Au Sénégal, des jeunes s'y mettent déjà. En 2026, un concours a invité les 10 à 18 ans à construire et programmer des robots pour la sécurité alimentaire. Et pour sa première participation au World Robot Olympiad, à Singapour, le Sénégal est revenu avec une médaille de bronze.",
-    "Chez nous aussi, avec Force-n, des jeunes ont découvert la robotique par la pratique.",
-    "Imagine un petit robot qui mesure l'humidité du sol dans un champ des Niayes et qui ouvre l'eau seulement quand il le faut. Pour commencer, pas besoin d'une usine : une carte électronique, un capteur, un moteur et un peu de code suffisent pour un premier projet.",
-    "> Le robot de demain peut naître dans une salle de classe de Thiès.",
     "Et si tu veux commencer avec nous, la rentrée IBMS est le 18 janvier, à Dakar, à Thiès et en ligne.",
     "Bonne année 2027 ! Et toi, qu'est-ce que 2026 t'a appris ?",
-    "Sources : OSIRIS, 10 décembre 2026 (enquête ITC et CPCCAF sur les PME d'Afrique francophone) ; OSIRIS, 23 août 2026 (attaques et loi sur la sécurité numérique) ; APS, reprise par OSIRIS, 31 décembre 2026 (concours vocal) ; Propagated, décembre 2026 (prévision de Gartner) ; Digital Business Africa, 2026 (concours de robotique) ; Ndarinfo (médaille au World Robot Olympiad). Moussa, Awa et la couturière sont des personnages imaginés. Photos : Pexels."
+    "Sources : OSIRIS, 10 décembre 2026 (enquête ITC et CPCCAF sur les PME d'Afrique francophone) ; OSIRIS, 23 août 2026 (attaques et loi sur la sécurité numérique) ; APS, reprise par OSIRIS, 31 décembre 2026 (concours vocal) ; Propagated, décembre 2026 (prévision de Gartner) ; Digital Business Africa, 2026 (concours de robotique) ; Ndarinfo (médaille au World Robot Olympiad) ; Euronews, 29 septembre 2026 (robots dans les usines) ; eWeek, 23 décembre 2026, et TMC Insight, 26 décembre 2026 (robots à forme humaine). Moussa, Awa et la couturière sont des personnages imaginés. Photos : Pexels."
   ] },
   { num: "07", slug: "que-faut-il-apprendre-en-2027", category: "Métiers et compétences", date: "31 déc. 2026", readTime: "4 min", title: "Que faut-il apprendre en 2027 : les métiers qui montent et comment te préparer", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "Métiers qui montent, métiers qui reculent, compétences à acquérir : ce que disent les grands rapports, et par où commencer.", image: "https://images.pexels.com/photos/34708698/pexels-photo-34708698.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "Demain, c'est 2027. Et une question revient dans les maisons : « Qu'est-ce que je dois apprendre pour trouver du travail ? »",

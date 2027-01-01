@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Logo } from '@/components/ui/Logo';
 import { ArrowUpRight, Phone, Mail, MapPin, ArrowRight, Facebook, Instagram, Music2 } from 'lucide-react';
-import { useState } from 'react';
+import { useNewsletter } from '@/hooks/useNewsletter';
 
 const footerNav = [
   {
@@ -41,7 +41,7 @@ const footerNav = [
 ];
 
 export function Footer() {
-  const [email, setEmail] = useState('');
+  const { email, setEmail, firstName, setFirstName, state, submit } = useNewsletter('Bas de page');
 
   return (
     <footer className="bg-gradient-navy text-white pt-20 pb-8">
@@ -63,27 +63,45 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="mt-8">
-              <div className="label text-white/40 mb-3">Notre lettre d’information</div>
-              <form
-                className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-1.5"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Votre adresse e-mail"
-                  className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder:text-white/30 focus:outline-none"
-                  aria-label="Adresse e-mail"
-                />
-                <button
-                  type="submit"
-                  className="group bg-ibms-blue hover:bg-ibms-blueLight rounded-lg px-4 py-2 transition-colors duration-300"
-                  aria-label="S’inscrire à la lettre d’information"
-                >
-                  <ArrowRight className="h-4 w-4 text-white transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
-                </button>
-              </form>
+              <div className="label text-white/40 mb-3">Newsletter</div>
+              <p className="mb-4 max-w-sm text-sm text-white/80">Les dates de rentrée et les nouvelles formations d’IBMS, une fois par mois.</p>
+              {state === 'done' ? (
+                <p role="status" className="text-sm font-semibold text-white">C’est noté, merci ! Votre inscription est bien envoyée.</p>
+              ) : (
+                <form className="max-w-sm space-y-2" onSubmit={submit}>
+                  <input
+                    type="text"
+                    autoComplete="given-name"
+                    maxLength={60}
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="Votre prénom (facultatif)"
+                    aria-label="Votre prénom (facultatif)"
+                    className="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/60 focus:border-white/60 focus:outline-none"
+                  />
+                  <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 p-1.5 focus-within:border-white/60">
+                    <input
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Votre adresse e-mail"
+                      aria-label="Votre adresse e-mail"
+                      className="min-w-0 flex-1 bg-transparent px-2.5 py-1.5 text-base text-white placeholder:text-white/60 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={state === 'sending'}
+                      className="group shrink-0 rounded-lg bg-ibms-blue px-4 py-2.5 transition-colors duration-300 hover:bg-ibms-blueLight disabled:opacity-60"
+                      aria-label="S’inscrire à la newsletter"
+                    >
+                      <ArrowRight className="h-4 w-4 text-white transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
+                    </button>
+                  </div>
+                </form>
+              )}
+              {state === 'error' && <p role="alert" className="mt-2 text-sm font-semibold text-white">L’inscription n’est pas partie. Réessayez dans un instant.</p>}
             </div>
           </div>
 

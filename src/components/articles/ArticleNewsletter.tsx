@@ -1,12 +1,11 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import emailjs from '@emailjs/browser';
+import { useNewsletter } from '@/hooks/useNewsletter';
 import { ArrowRight } from 'lucide-react';
 
 const texts = {
   fr: {
-    title: 'Reçois les prochains articles',
-    intro: "Laisse ton adresse e-mail : l'équipe IBMS t'enverra ses nouveaux articles.",
+    title: 'La newsletter IBMS',
+    intro: "Les dates de rentrée et les nouvelles formations d'IBMS, une fois par mois.",
+    firstName: 'Ton prénom (facultatif)',
     label: 'Ton adresse e-mail',
     send: "S'inscrire",
     sending: 'Envoi...',
@@ -15,8 +14,9 @@ const texts = {
     note: 'Ton adresse sert uniquement à cet envoi. Tu peux te désinscrire quand tu veux, en nous écrivant.',
   },
   en: {
-    title: 'Get the next articles',
-    intro: 'Leave your email address: the IBMS team will send you its new articles.',
+    title: 'The IBMS newsletter',
+    intro: 'Intake dates and new IBMS courses, once a month.',
+    firstName: 'Your first name (optional)',
     label: 'Your email address',
     send: 'Sign up',
     sending: 'Sending...',
@@ -26,29 +26,10 @@ const texts = {
   },
 };
 
-// L'inscription arrive par e-mail à IBMS, avec le même service que le formulaire de contact.
 export function ArticleNewsletter({ lang, source }: { lang: 'fr' | 'en'; source: string }) {
-  const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const { email, setEmail, firstName, setFirstName, state, submit } = useNewsletter(source, lang);
   const t = texts[lang];
-
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (state === 'sending') return;
-    setState('sending');
-    try {
-      await emailjs.send(
-        'service_kmdjs9s',
-        'template_7thqxfa',
-        { name: 'Inscription newsletter', email, project: 'Newsletter', message: `Nouvelle inscription à la newsletter : ${email}. Langue : ${lang}. Article : ${source}` },
-        { publicKey: 'mQztiLH4V-2sqb4j0' },
-      );
-      setEmail('');
-      setState('done');
-    } catch {
-      setState('error');
-    }
-  };
+  const field = 'h-14 min-w-0 flex-none rounded-full sm:flex-1 bg-white px-6 text-base text-ibms-ink placeholder:text-ibms-slate focus:outline-none focus:ring-4 focus:ring-white/40';
 
   return (
     <section className="bg-ibms-blue px-5 py-16 text-white md:px-8 md:py-20">
@@ -58,7 +39,18 @@ export function ArticleNewsletter({ lang, source }: { lang: 'fr' | 'en'; source:
         {state === 'done' ? (
           <p role="status" className="mt-8 text-xl font-semibold">{t.done}</p>
         ) : (
-          <form onSubmit={submit} className="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+          <form onSubmit={submit} className="mx-auto mt-8 flex max-w-2xl flex-col gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
+            <input
+              type="text"
+              autoComplete="given-name"
+              maxLength={60}
+              value={firstName}
+              onChange={(event) => setFirstName(event.target.value)}
+              placeholder={t.firstName}
+              aria-label={t.firstName}
+              className={field}
+            />
             <input
               type="email"
               required
@@ -67,9 +59,10 @@ export function ArticleNewsletter({ lang, source }: { lang: 'fr' | 'en'; source:
               onChange={(event) => setEmail(event.target.value)}
               placeholder={t.label}
               aria-label={t.label}
-              className="h-14 min-w-0 flex-1 rounded-full bg-white px-6 text-base text-ibms-ink placeholder:text-ibms-slate focus:outline-none focus:ring-4 focus:ring-white/40"
+              className={field}
             />
-            <button type="submit" disabled={state === 'sending'} className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ibms-ink px-7 font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60">
+            </div>
+            <button type="submit" disabled={state === 'sending'} className="inline-flex sm:self-center h-14 items-center justify-center gap-2 rounded-full bg-ibms-ink px-7 font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60">
               {state === 'sending' ? t.sending : t.send}
               <ArrowRight className="h-4 w-4" />
             </button>
