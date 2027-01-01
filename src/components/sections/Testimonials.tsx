@@ -4,7 +4,7 @@ import { testimonials } from '@/data/site';
 
 // Cadrage vertical de chaque portrait, pour garder le visage bien visible.
 const photoPosition: Record<string, string> = {
-  'M. Diop': 'center 16%',
+  'M. Diome': 'center 16%',
   'Aminata Diop': 'center 32%',
   'Ousmane Taha Niang': 'center 24%',
 };
