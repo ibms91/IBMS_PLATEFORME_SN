@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Reveal } from '@/components/ui/Reveal';
-import { ArrowLeft, ArrowRight, Check, Link2, Linkedin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Languages, Link2, Linkedin } from 'lucide-react';
 import { articlePath, articles, type Article } from '@/data/site';
+import { articleExtras } from '@/data/articleExtras';
 
 const IMAGE = /^!\[(.*?)\]\((.*)\)$/;
 const STEP = /^(\d)\. (.*)$/;
@@ -14,12 +15,22 @@ const photo = (src: string, width: number) => src.replace(/([?&]w=)\d+/, `$1${wi
 // Espaces insécables : pas de « ? » seul en début de ligne, ni de « 50 000 » coupé en deux.
 const fr = (text: string) => text.replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0');
 
+type Lang = 'fr' | 'en';
+
+const labels = {
+  fr: { by: 'Par', read: 'de lecture', copy: 'Copier le lien', copied: 'Lien copié', courses: 'Voir les formations IBMS', back: 'Retour au blog', next: 'À lire ensuite', other: 'Read in English', linkedin: "Résumé copié. S'il n'apparaît pas dans LinkedIn, il suffit de le coller." },
+  en: { by: 'By', read: 'read', copy: 'Copy link', copied: 'Link copied', courses: 'See IBMS courses', back: 'Back to the blog', next: 'Read next (in French)', other: 'Lire en français', linkedin: 'Summary copied. If it does not appear in LinkedIn, just paste it.' },
+};
+
+// Les espaces insécables ne concernent que le français.
+const typo = (text: string, lang: Lang) => (lang === 'fr' ? fr(text) : text);
+
 // « Titre : sous-titre » devient un grand titre suivi d'un sous-titre.
 function splitTitle(title: string) {
-  const at = title.indexOf(' : ');
-  if (at < 0) return { main: title, sub: '' };
-  const sub = title.slice(at + 3);
-  return { main: title.slice(0, at), sub: sub.charAt(0).toUpperCase() + sub.slice(1) };
+  const cut = title.match(/ ?: /);
+  if (!cut || cut.index === undefined) return { main: title, sub: '' };
+  const sub = title.slice(cut.index + cut[0].length);
+  return { main: title.slice(0, cut.index), sub: sub.charAt(0).toUpperCase() + sub.slice(1) };
 }
 
 function Photo({ alt, src, wide }: { alt: string; src: string; wide: boolean }) {
@@ -39,7 +50,7 @@ function Photo({ alt, src, wide }: { alt: string; src: string; wide: boolean }) 
 }
 
 // « ## » : intertitre, « > » : phrase forte, « ![texte](adresse) » : image, « 1. » : étape.
-function Block({ text, lead, wide }: { text: string; lead: boolean; wide: boolean }) {
+function Block({ text, lead, wide, lang }: { text: string; lead: boolean; wide: boolean; lang: Lang }) {
   const image = text.match(IMAGE);
   if (image) return <Photo alt={image[1]} src={image[2]} wide={wide} />;
 
@@ -49,23 +60,23 @@ function Block({ text, lead, wide }: { text: string; lead: boolean; wide: boolea
       <div className={column}>
         <div className="flex gap-5 border-t border-ibms-ink/15 py-5 md:gap-8">
           <span className="w-9 shrink-0 font-serif text-5xl leading-[0.9] text-ibms-blue md:w-12 md:text-6xl md:leading-[0.85]">{step[1]}</span>
-          <p className="font-reading text-[1.1875rem] leading-[1.6] text-ibms-ink md:text-xl md:leading-[1.6]">{fr(step[2])}</p>
+          <p className="font-reading text-[1.1875rem] leading-[1.6] text-ibms-ink md:text-xl md:leading-[1.6]">{typo(step[2], lang)}</p>
         </div>
       </div>
     );
   }
   if (text.startsWith('## ')) {
-    return <h2 className={`${column} mb-5 mt-14 text-balance font-serif text-[2.375rem] leading-[1.05] tracking-[-0.01em] text-ibms-ink md:mt-20 md:text-[3.25rem]`}>{fr(text.slice(3))}</h2>;
+    return <h2 className={`${column} mb-5 mt-14 text-balance font-serif text-[2.375rem] leading-[1.05] tracking-[-0.01em] text-ibms-ink md:mt-20 md:text-[3.25rem]`}>{typo(text.slice(3), lang)}</h2>;
   }
   if (text.startsWith('> ')) {
     return (
       <blockquote className="mx-auto my-14 max-w-4xl px-5 text-center md:my-20 md:px-8">
         <span className="mx-auto mb-7 block h-1 w-16 bg-ibms-blue" aria-hidden="true" />
-        <p className="text-balance font-serif text-[2.5rem] italic leading-[1.08] text-ibms-blue md:text-[4rem]">{fr(text.slice(2))}</p>
+        <p className="text-balance font-serif text-[2.5rem] italic leading-[1.08] text-ibms-blue md:text-[4rem]">{typo(text.slice(2), lang)}</p>
       </blockquote>
     );
   }
-  if (/^Sources? : /.test(text)) {
+  if (/^Sources? ?: /.test(text)) {
     return (
       <div className={column}>
         <p className="mt-14 border-t border-ibms-ink/15 pt-5 text-sm leading-relaxed text-ibms-slate">{text}</p>
@@ -74,7 +85,7 @@ function Block({ text, lead, wide }: { text: string; lead: boolean; wide: boolea
   }
   return (
     <div className={column}>
-      <p className={`mb-6 font-reading text-[1.1875rem] leading-[1.7] text-ibms-ink md:text-[1.3125rem] md:leading-[1.7] ${lead ? 'article-lead' : ''}`}>{fr(text)}</p>
+      <p className={`mb-6 font-reading text-[1.1875rem] leading-[1.7] text-ibms-ink md:text-[1.3125rem] md:leading-[1.7] ${lead ? 'article-lead' : ''}`}>{typo(text, lang)}</p>
     </div>
   );
 }
@@ -97,9 +108,11 @@ function Progress() {
   return <div className="fixed left-0 top-0 z-[55] h-1 w-full origin-left bg-ibms-cyanLight" style={{ transform: `scaleX(${value})` }} aria-hidden="true" />;
 }
 
-function Share({ article }: { article: Article }) {
+function Share({ article, title, lang, post }: { article: Article; title: string; lang: Lang; post?: string }) {
   const [copied, setCopied] = useState(false);
-  const url = `https://ibms.sn${articlePath(article)}`;
+  const [postCopied, setPostCopied] = useState(false);
+  const t = labels[lang];
+  const url = `https://ibms.sn${articlePath(article)}${lang === 'en' ? '?lang=en' : ''}`;
   const button = 'inline-flex h-11 items-center gap-2 rounded-full border border-ibms-ink/20 px-4 text-sm font-semibold text-ibms-ink transition-colors hover:border-ibms-blue hover:text-ibms-blue';
   const copy = async () => {
     try {
@@ -110,15 +123,26 @@ function Share({ article }: { article: Article }) {
       setCopied(false);
     }
   };
+  // LinkedIn ne reprend pas toujours le texte prérempli (surtout sur téléphone) : on le copie aussi.
+  const copyPost = () => {
+    if (!post) return;
+    navigator.clipboard?.writeText(post).then(() => setPostCopied(true), () => setPostCopied(false));
+  };
+  const linkedin = post
+    ? `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(post)}`
+    : `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
   return (
-    <div className="flex flex-wrap gap-2">
-      <a className={button} target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`${article.title} ${url}`)}`}>WhatsApp</a>
-      <a className={button} target="_blank" rel="noopener noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}>
-        <Linkedin className="h-4 w-4" />LinkedIn
-      </a>
-      <button type="button" className={button} onClick={copy}>
-        {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}{copied ? 'Lien copié' : 'Copier le lien'}
-      </button>
+    <div>
+      <div className="flex flex-wrap gap-2">
+        <a className={button} target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`}>WhatsApp</a>
+        <a className={button} target="_blank" rel="noopener noreferrer" href={linkedin} onClick={copyPost}>
+          <Linkedin className="h-4 w-4" />LinkedIn
+        </a>
+        <button type="button" className={button} onClick={copy}>
+          {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}{copied ? t.copied : t.copy}
+        </button>
+      </div>
+      <p role="status" className={postCopied ? 'mt-3 max-w-sm text-sm text-ibms-slate' : 'sr-only'}>{postCopied && t.linkedin}</p>
     </div>
   );
 }
@@ -128,12 +152,18 @@ export function MagazineArticle({ article }: { article: Article }) {
     window.scrollTo(0, 0);
   }, []);
 
-  const { main, sub } = splitTitle(article.title);
-  const images = article.content.filter((t) => IMAGE.test(t));
+  const [params, setParams] = useSearchParams();
+  const extras = article.slug ? articleExtras[article.slug] : undefined;
+  const lang: Lang = extras?.en && params.get('lang') === 'en' ? 'en' : 'fr';
+  const view = lang === 'en' && extras?.en ? { ...article, ...extras.en } : article;
+  const t = labels[lang];
+
+  const { main, sub } = splitTitle(view.title);
+  const images = view.content.filter((t) => IMAGE.test(t));
   const others = articles.filter((a) => a.num !== article.num).slice(0, 3);
 
   return (
-    <article className="bg-white pt-[13.9rem] sm:pt-[14.65rem]">
+    <article lang={lang} className="bg-white pt-[13.9rem] sm:pt-[14.65rem]">
       <Progress />
 
       <header className="lg:grid lg:min-h-[max(38rem,calc(100svh-14.65rem))] lg:grid-cols-2">
@@ -141,7 +171,17 @@ export function MagazineArticle({ article }: { article: Article }) {
           <img src={photo(article.image, 1600)} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />
         </div>
         <div className="flex flex-col justify-center px-5 pb-2 pt-9 md:px-10 lg:px-14 lg:py-14 xl:px-20">
-          <p className="mb-5 text-sm font-bold text-ibms-blue md:text-base">{article.category}</p>
+          {extras?.en && (
+            <button
+              type="button"
+              lang={lang === 'fr' ? 'en' : 'fr'}
+              onClick={() => setParams(lang === 'fr' ? { lang: 'en' } : {}, { replace: true, preventScrollReset: true })}
+              className="mb-7 inline-flex h-11 items-center gap-2 self-start rounded-full bg-ibms-blue px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              <Languages className="h-4 w-4" />{t.other}
+            </button>
+          )}
+          <p className="mb-5 text-sm font-bold text-ibms-blue md:text-base">{view.category}</p>
           <h1 className="text-balance font-serif text-[clamp(2.9rem,5.9vw,6.25rem)] leading-[0.96] tracking-[-0.02em] text-ibms-ink">
             {main}
             {sub && <span className="sr-only"> : </span>}
@@ -151,22 +191,22 @@ export function MagazineArticle({ article }: { article: Article }) {
       </header>
 
       <div className={`${column} pb-12 pt-8 md:pb-16 lg:pt-20`}>
-        <p className="text-pretty font-serif text-[1.75rem] leading-[1.22] text-ibms-ink md:text-[2.25rem] md:leading-[1.2]">{fr(article.excerpt)}</p>
+        <p className="text-pretty font-serif text-[1.75rem] leading-[1.22] text-ibms-ink md:text-[2.25rem] md:leading-[1.2]">{typo(view.excerpt, lang)}</p>
         <div className="mt-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-t border-ibms-ink/15 pt-6">
           <div>
-            <p className="text-base font-bold text-ibms-ink">Par {article.author}</p>
-            {article.authorRole && <p className="text-base text-ibms-ink">{article.authorRole}</p>}
-            <p className="mt-0.5 text-sm text-ibms-slate">{article.date}, {article.readTime} de lecture</p>
+            <p className="text-base font-bold text-ibms-ink">{t.by} {article.author}</p>
+            {view.authorRole && <p className="text-base text-ibms-ink">{view.authorRole}</p>}
+            <p className="mt-0.5 text-sm text-ibms-slate">{view.date}, {view.readTime} {t.read}</p>
           </div>
-          <Share article={article} />
+          <Share key={lang} article={article} title={view.title} lang={lang} post={extras?.linkedin?.[lang]} />
         </div>
       </div>
 
       <div>
-        {article.content.map((text, idx) => (
+        {view.content.map((text, idx) => (
           <Fragment key={idx}>
-            {idx > 0 && STEP.test(article.content[idx - 1]) && !STEP.test(text) && <div className="h-8" aria-hidden="true" />}
-            <Block text={text} lead={idx === 0} wide={images.indexOf(text) % 2 === 1} />
+            {idx > 0 && STEP.test(view.content[idx - 1]) && !STEP.test(text) && <div className="h-8" aria-hidden="true" />}
+            <Block text={text} lead={idx === 0} wide={images.indexOf(text) % 2 === 1} lang={lang} />
           </Fragment>
         ))}
       </div>
@@ -174,12 +214,12 @@ export function MagazineArticle({ article }: { article: Article }) {
       <div className={`${column} pb-20 pt-12 md:pb-28`}>
         <div className="flex flex-wrap items-center justify-between gap-5">
           <Link to="/formations" className="btn-primary">
-            Voir les formations IBMS
+            {t.courses}
             <ArrowRight className="h-5 w-5" />
           </Link>
           <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-ibms-slate transition-colors hover:text-ibms-blue">
             <ArrowLeft className="h-4 w-4" />
-            Retour au blog
+            {t.back}
           </Link>
         </div>
       </div>
@@ -187,7 +227,7 @@ export function MagazineArticle({ article }: { article: Article }) {
       {others.length > 0 && (
         <section className="border-t border-ibms-ink/15 bg-ibms-cream py-16 md:py-24">
           <div className="mx-auto max-w-[88rem] px-5 md:px-10">
-            <h2 className="mb-9 font-serif text-4xl text-ibms-ink md:mb-12 md:text-6xl">À lire ensuite</h2>
+            <h2 className="mb-9 font-serif text-4xl text-ibms-ink md:mb-12 md:text-6xl">{t.next}</h2>
             <div className="grid gap-12 md:grid-cols-3 md:gap-8">
               {others.map((a, idx) => (
                 <Reveal key={a.num} delay={idx * 80}>

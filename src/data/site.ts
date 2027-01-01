@@ -697,7 +697,7 @@ export type Article = {
 export const articlePath = (article: Article) => `/blog/${article.slug ?? article.num}`;
 
 export const articles: Article[] = [
-  { num: "08", slug: "ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027", category: "Numérique et société", date: "31 déc. 2026", readTime: "6 min", title: "Ce que 2026 nous apprend pour mieux se comporter en 2027 : développement, affaires, société", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "IA, cybersécurité, innovation : trois leçons de l'année, des exemples de chez nous et un petit dictionnaire pour bien démarrer.", image: "/assets/images/nouveautes/ev_tour.jpg", content: [
+  { num: "08", slug: "ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027", category: "Numérique et société", date: "31 déc. 2026", readTime: "6 min", title: "Ce que 2026 nous apprend pour mieux se comporter en 2027 : développement, affaires, société", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "IA, cybersécurité, innovation : trois leçons de l'année, des exemples de chez nous et un petit dictionnaire pour bien démarrer.", image: "https://images.pexels.com/photos/30690402/pexels-photo-30690402.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "L'année se termine. Avant de souhaiter « bonne année », prenons cinq minutes pour regarder ce que 2026 nous a appris.",
     "L'intelligence artificielle est entrée dans le travail de tous les jours. Des services de l'État ont été attaqués. Et le Sénégal a misé sur ses propres technologies. Rien de tout cela ne prédit l'avenir. Mais tout cela peut nous aider à mieux décider.",
     "> On ne choisit pas ce que 2027 apportera. On choisit comment on s'y prépare.",
@@ -706,7 +706,7 @@ export const articles: Article[] = [
     "Et ce qui bloque le plus les autres, ce n'est pas le prix. C'est le manque de compétences.",
     "La sécurité ensuite. En février, une attaque a touché la Direction de l'automatisation des fichiers. La production des cartes d'identité est restée suspendue jusqu'en avril. En mai, ce fut le tour du Trésor public. En août, les députés ont approuvé une loi pour protéger les systèmes les plus sensibles.",
     "L'innovation enfin. En octobre, un concours a retenu 15 équipes sur 74 candidatures pour créer des outils vocaux en wolof, en pulaar et en sérère. La technologie commence à parler comme nous.",
-    "![Des collègues au travail, chacun devant son ordinateur](/assets/images/nouveautes/cadres.jpg)",
+    "![Deux jeunes apprennent ensemble devant un ordinateur](https://images.pexels.com/photos/30678594/pexels-photo-30678594.jpeg?auto=compress&cs=tinysrgb&w=1200)",
     "## Développement : apprends avant d'en avoir besoin",
     "Puisque ce sont les compétences qui manquent, c'est là que tu peux prendre de l'avance. Pas besoin de tout savoir. Il faut une compétence, une vraie, et un projet pour la montrer.",
     "Prenons un exemple. Moussa vient d'avoir son bac. Chaque soir, il passe trente minutes à apprendre à faire des tableaux avec un tableur. En février, il propose à la boutique du quartier de suivre ses stocks. Il n'a pas encore de diplôme dans ce domaine, mais il a déjà quelque chose à montrer.",
@@ -719,11 +719,11 @@ export const articles: Article[] = [
     "Et cette compétence peut se vendre. Tu peux tenir le tableau de ventes d'une boutique, préparer un bilan chaque mois pour un commerçant, ou faire une petite étude de quartier pour quelqu'un qui veut ouvrir un commerce.",
     "Une seule règle : on vend une analyse, jamais les noms ni les numéros des clients. Au Sénégal, la loi protège les données personnelles.",
     "> Sans données, on devine. Avec quatre colonnes, on commence à décider.",
-    "![Des apprenantes devant leurs ordinateurs, chez IBMS](/assets/images/formations/data-analyst.jpg)",
+    "![Une commerçante souriante derrière son étal](https://images.pexels.com/photos/8637299/pexels-photo-8637299.jpeg?auto=compress&cs=tinysrgb&w=1200)",
     "## Société : protège les tiens",
     "Quand une grande administration est attaquée, tout le monde le voit. Quand ta tante perd l'argent de la tontine à cause d'un faux message, personne n'en parle. Pourtant, c'est le même problème.",
     "Tu reçois ce message : « Votre compte sera bloqué, envoyez-nous le code reçu par SMS. » C'est un piège. Un vrai service client ne demande pas ce code. Ne réponds pas, et appelle toi-même le numéro officiel.",
-    "![Un homme se cache les yeux devant son téléphone](/assets/images/nouveautes/ev_cyber.jpg)",
+    "![Un jeune homme aide une femme à utiliser son téléphone](https://images.pexels.com/photos/8497851/pexels-photo-8497851.jpeg?auto=compress&cs=tinysrgb&w=1200)",
     "Mieux se comporter en ligne, c'est aussi vérifier avant de partager, demander avant de publier la photo de quelqu'un, et prendre le temps d'expliquer à ceux qui savent moins.",
     "Et demain, imagine un commerçant qui dicte en wolof : « J'ai vendu trois sacs de riz », et l'outil note la vente à sa place. Une technologie qui parle nos langues peut faire entrer dans le numérique ceux qui en sont restés à la porte.",
     "## À quoi s'attendre en 2027",
@@ -747,7 +747,7 @@ export const articles: Article[] = [
     "> Celui qui commence en janvier aura déjà un mois d'avance en février.",
     "Et si tu veux commencer avec nous, la rentrée IBMS est le 18 janvier, à Dakar, à Thiès et en ligne.",
     "Bonne année 2027 ! Et toi, qu'est-ce que 2026 t'a appris ?",
-    "Sources : OSIRIS, 10 décembre 2026 (enquête ITC et CPCCAF sur les PME d'Afrique francophone) ; OSIRIS, 23 août 2026 (attaques et loi sur la sécurité numérique) ; APS, reprise par OSIRIS, 31 décembre 2026 (concours vocal) ; Propagated, décembre 2026 (prévision de Gartner). Moussa, Awa et la couturière sont des personnages imaginés."
+    "Sources : OSIRIS, 10 décembre 2026 (enquête ITC et CPCCAF sur les PME d'Afrique francophone) ; OSIRIS, 23 août 2026 (attaques et loi sur la sécurité numérique) ; APS, reprise par OSIRIS, 31 décembre 2026 (concours vocal) ; Propagated, décembre 2026 (prévision de Gartner). Moussa, Awa et la couturière sont des personnages imaginés. Photos : Pexels."
   ] },
   { num: "07", slug: "que-faut-il-apprendre-en-2027", category: "Métiers et compétences", date: "31 déc. 2026", readTime: "4 min", title: "Que faut-il apprendre en 2027 : les métiers qui montent et comment te préparer", author: "Mouhamed Ndiaye", authorRole: "CEO IBMS", magazine: true, excerpt: "Métiers qui montent, métiers qui reculent, compétences à acquérir : ce que disent les grands rapports, et par où commencer.", image: "https://images.pexels.com/photos/34708698/pexels-photo-34708698.jpeg?auto=compress&cs=tinysrgb&w=1200", content: [
     "Demain, c'est 2027. Et une question revient dans les maisons : « Qu'est-ce que je dois apprendre pour trouver du travail ? »",

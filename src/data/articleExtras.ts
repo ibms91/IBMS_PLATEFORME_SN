@@ -1,0 +1,123 @@
+// Version anglaise et post LinkedIn des articles, rangés par slug.
+// Un article absent de cette liste garde son affichage habituel.
+export type ArticleTranslation = {
+  category: string;
+  date: string;
+  readTime: string;
+  title: string;
+  authorRole?: string;
+  excerpt: string;
+  content: string[];
+};
+
+export type ArticleExtras = {
+  en?: ArticleTranslation;
+  linkedin?: { fr: string; en?: string };
+};
+
+const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+
+export const articleExtras: Record<string, ArticleExtras> = {
+  'ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027': {
+    linkedin: {
+      fr: `En Afrique francophone, ce qui freine le plus les entreprises face à l'IA, ce n'est pas le prix. C'est le manque de compétences.
+
+C'est ce que montre une enquête menée auprès de 4 398 entreprises dans 20 pays, dont le Sénégal. Environ une sur trois utilise déjà l'IA.
+
+Pour bien commencer 2027, je retiens trois leçons de 2026 :
+
+1. Apprendre avant d'en avoir besoin. Une vraie compétence, trente minutes par jour, et un projet pour la montrer.
+
+2. Noter avant de décider. Une vendeuse de jus qui écrit ses ventes chaque soir sait, au bout d'un mois, quoi acheter et quoi arrêter.
+
+3. Protéger les siens. Un faux SMS qui vide la tontine d'une tante fait moins de bruit qu'une attaque contre une administration. C'est pourtant le même problème.
+
+Trois décisions à prendre dès janvier : choisir une compétence, noter une chose chaque soir, et activer la double vérification sur WhatsApp, puis aider un parent à le faire.
+
+Celui qui commence en janvier aura déjà un mois d'avance en février.
+
+Bonne année 2027 ! Et vous, qu'est-ce que 2026 vous a appris ?
+
+#Sénégal #IntelligenceArtificielle #Compétences #Cybersécurité #IBMS`,
+      en: `In French-speaking Africa, the biggest thing keeping businesses away from AI is not the price. It is the lack of skills.
+
+That is what a survey of 4,398 businesses in 20 countries, including Senegal, shows. About one in three already uses AI.
+
+To start 2027 well, I am keeping three lessons from 2026:
+
+1. Learn before you need it. One real skill, thirty minutes a day, and a project to show it.
+
+2. Write it down before you decide. A juice seller who notes her sales every evening knows, after a month, what to buy and what to stop.
+
+3. Protect your people. A fake text message that empties an aunt's savings circle makes less noise than an attack on a government office. Yet it is the same problem.
+
+Three decisions for January: choose a skill, note one thing every evening, and turn on two-step verification on WhatsApp, then help a parent do the same.
+
+Whoever starts in January will already be a month ahead in February.
+
+Happy New Year 2027! What did 2026 teach you?
+
+#Senegal #ArtificialIntelligence #Skills #Cybersecurity #IBMS`,
+    },
+    en: {
+      category: 'Digital and society',
+      date: '31 Dec 2026',
+      readTime: '6 min',
+      title: 'What 2026 teaches us about doing better in 2027: personal growth, business, society',
+      authorRole: 'CEO, IBMS',
+      excerpt: 'AI, cybersecurity, innovation: three lessons from the year, examples from home and a small dictionary to start well.',
+      content: [
+        'The year is ending. Before we say "Happy New Year", let\'s take five minutes to look at what 2026 taught us.',
+        'Artificial intelligence became part of everyday work. Government services were attacked. And Senegal bet on its own technologies. None of this predicts the future. But all of it can help us decide better.',
+        "> We don't choose what 2027 will bring. We choose how we prepare for it.",
+        '## What 2026 showed us',
+        'AI first. A survey questioned 4,398 businesses in 20 French-speaking African countries, including Senegal. About one in three uses AI. They use it mainly to sell and to communicate.',
+        'And what holds the others back most is not the price. It is the lack of skills.',
+        'Then security. In February, an attack hit the Direction de l\'automatisation des fichiers, the office that handles the State\'s identity files. The production of identity cards was suspended until April. In May, it was the public Treasury\'s turn. In August, members of parliament approved a law to protect the most sensitive systems.',
+        'Finally, innovation. In October, a competition selected 15 teams out of 74 applications to create voice tools in Wolof, Pulaar and Serer. Technology is starting to speak like us.',
+        `![Two young people learning together in front of a computer](${pexels(30678594)})`,
+        '## Personal growth: learn before you need it',
+        "Since skills are what is missing, that is where you can get ahead. You don't need to know everything. You need one skill, a real one, and a project to show it.",
+        "Take an example. Moussa has just passed his baccalauréat. Every evening, he spends thirty minutes learning to build tables in a spreadsheet. In February, he offers to track the stock of his neighbourhood shop. He has no diploma in the field yet, but he already has something to show.",
+        'The tools come from all over the world: ChatGPT, Claude, Gemini, Canva, Google Sheets. The problems to solve are right here. That mix is your strength.',
+        '> The tool comes from elsewhere. The idea can come from your neighbourhood.',
+        '## Business: write it down, look, decide',
+        'Data is information that is written down and easy to find again: a sale, a customer, a stock level, a late payment.',
+        'Awa sells juice in Thiès. Every evening, she writes down four things: the date, the flavour, the quantity and the amount. After a month, she sees that bissap, the hibiscus juice, sells mostly on Fridays and that ginger is left over. She changes what she buys, and she throws less away.',
+        'A dressmaker can ask an AI for three WhatsApp messages to announce her Korité designs, for the feast that ends Ramadan. She gives her prices and delivery times, corrects the text in her own words, then sends it.',
+        "And this skill can be sold. You can keep a shop's sales table, prepare a monthly summary for a trader, or do a small neighbourhood study for someone who wants to open a business.",
+        "Just one rule: you sell an analysis, never customers' names or numbers. In Senegal, the law protects personal data.",
+        '> Without data, we guess. With four columns, we start to decide.',
+        `![A trader smiling behind her stall](${pexels(8637299)})`,
+        '## Society: protect your people',
+        "When a big government office is attacked, everyone sees it. When your aunt loses the money of her tontine, her savings circle, because of a fake message, nobody talks about it. Yet it is the same problem.",
+        'You receive this message: "Your account will be blocked, send us the code you received by text." It is a trap. Real customer service never asks for that code. Don\'t reply, and call the official number yourself.',
+        `![A young man helping a woman use her phone](${pexels(8497851)})`,
+        "Behaving better online also means checking before you share, asking before you post someone's photo, and taking the time to explain to those who know less.",
+        'And tomorrow, imagine a shopkeeper who says in Wolof: "I sold three bags of rice", and the tool records the sale for him. Technology that speaks our languages can bring into the digital world those who were left at the door.',
+        '## What to expect in 2027',
+        'Here is our reading. These are assumptions, not certainties.',
+        'There will be more AI, and more sorting. In the survey, 62% of the businesses that use it want to increase their spending. But the research firm Gartner expects more than 40% of AI agent projects to be abandoned by the end of 2027. A project without a clear need does not last.',
+        'Attacks will also target the smallest. A shop or a school keeps names, numbers and payments. That is enough to interest a scammer.',
+        'Tools will come closer to us. If the voice projects succeed, speaking to a digital service in your own language will become more common.',
+        '## A small dictionary to start well',
+        '1. AI: a program that writes, translates, sorts or creates images based on examples. You can have it prepare the description of a product you want to sell.',
+        '2. Prompt: the instruction you give to an AI. "Write a 50-word ad for my bissap juice in Dakar."',
+        '3. AI agent: an AI that carries out several tasks almost alone, such as sorting customer requests and preparing the replies.',
+        '4. Data: information that is written down and easy to find again, such as the number of bags of rice sold on Monday.',
+        '5. Phishing: a fake message that tries to steal a code or money, for example a text announcing a prize.',
+        '6. Two-step verification: a second proof requested on top of the password, such as the WhatsApp PIN.',
+        '7. Ransomware: software that locks your files and demands money. A school can no longer open its student lists.',
+        '8. Backup: a copy of your files, kept somewhere else. Even a photographed sales notebook is a start.',
+        '## Three decisions to make in January',
+        '1. Personal growth: choose one skill and give it thirty minutes a day.',
+        '2. Business: write down just one thing every evening for a month, your sales or your spending.',
+        '3. Society: turn on two-step verification on WhatsApp and on your email, then help a parent do it.',
+        '> Whoever starts in January will already be a month ahead in February.',
+        'And if you want to start with us, the next IBMS intake is on 18 January, in Dakar, in Thiès and online.',
+        'Happy New Year 2027! And you, what did 2026 teach you?',
+        'Sources: OSIRIS, 10 December 2026 (ITC and CPCCAF survey of small businesses in French-speaking Africa); OSIRIS, 23 August 2026 (attacks and digital security law); APS, republished by OSIRIS, 31 December 2026 (voice competition); Propagated, December 2026 (Gartner forecast). Moussa, Awa and the dressmaker are imagined characters. Photos: Pexels.',
+      ],
+    },
+  },
+};
