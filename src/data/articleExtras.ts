@@ -20,6 +20,72 @@ export type ArticleExtras = {
 const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
 
 export const articleExtras: Record<string, ArticleExtras> = {
+  "lia-en-wolof-et-en-pulaar-comment-elle-peut-nous-profiter": {
+    "pdf": {
+      "fr": "/articles/lia-en-wolof-et-en-pulaar-comment-elle-peut-nous-profiter.pdf",
+      "en": "/articles/lia-en-wolof-et-en-pulaar-comment-elle-peut-nous-profiter-en.pdf"
+    },
+    "linkedin": {
+      "fr": "Mame Diarra a soixante ans. Elle parle un wolof magnifique, mais elle attend son petit-fils pour comprendre une ordonnance.\n\nEt si son téléphone lui répondait en wolof ?\n\nAu Sénégal, ce n'est plus un rêve lointain. Kiriku, une IA développée chez nous, écoute et parle en wolof, en pulaar et en sérère. Elle est ouverte à tous ceux qui veulent créer.\n\nEn octobre 2026, un concours a récompensé trois outils vocaux :\n\n1. TekTalma, pour trouver son chemin dans les transports.\n2. Tewlu Kaddu, pour que les petits commerçants suivent leurs ventes et leurs crédits.\n3. Sunuchat, un assistant santé sur WhatsApp, en wolof ou en pulaar.\n\nSanté, école, commerce, agriculture : une IA qui parle nos langues peut ouvrir le numérique à ceux qui sont restés à la porte.\n\nIl reste du travail. Un prototype n'est pas encore un service, une IA peut se tromper, et nos voix sont des données à protéger.\n\nMais je crois à une chose : la langue de nos grands-mères peut devenir la langue de nos innovations.\n\nEt vous, quel service aimeriez-vous utiliser dans votre langue ?\n\n#Sénégal #Wolof #Pulaar #IntelligenceArtificielle #Innovation #IBMS",
+      "en": "Mame Diarra is sixty. She speaks beautiful Wolof, but she waits for her grandson to understand a prescription.\n\nWhat if her phone answered her in Wolof?\n\nIn Senegal, it is no longer a distant dream. Kiriku, an AI developed here, listens and speaks in Wolof, Pulaar and Serer. It is open to anyone who wants to build.\n\nIn October 2026, a competition rewarded three voice tools:\n\n1. TekTalma, to find your way on public transport.\n2. Tewlu Kaddu, to help small traders follow their sales and credit.\n3. Sunuchat, a health assistant on WhatsApp, in Wolof or Pulaar.\n\nHealth, school, trade, farming: an AI that speaks our languages can open the digital world to those left at the door.\n\nThere is work left. A prototype is not yet a service, an AI can be wrong, and our voices are data to protect.\n\nBut I believe one thing: our grandmothers' language can become the language of our innovations.\n\nWhat service would you like to use in your language?\n\n#Senegal #Wolof #Pulaar #ArtificialIntelligence #Innovation #IBMS"
+    },
+    "en": {
+      "category": "Artificial intelligence",
+      "date": "2 Jan 2027",
+      "readTime": "6 min",
+      "title": "AI in Wolof and Pulaar: how it can benefit us",
+      "authorRole": "CEO, IBMS",
+      "excerpt": "Health, school, trade, farming: what changes when technology finally speaks our languages.",
+      "content": [
+        "Mame Diarra is sixty. She speaks beautiful Wolof, but she does not read French. When she receives a prescription, she waits for her grandson to come home from school to understand it.",
+        "She is not alone. In 2021, the national statistics agency counted nearly one person in two who could not read or write, and more than six in ten in rural areas. For them, voice is the simplest door into the digital world.",
+        "Now imagine that she asks her phone, in Wolof, and that the phone answers in Wolof. It is no longer a distant dream. In Senegal, teams are already working on it.",
+        "> A technology that does not speak your language leaves you at the door.",
+        "## Kiriku, an AI born in Senegal",
+        "Remember this name: Kiriku. It is a family of AI models developed in Senegal by AI Hub Senegal, with the ministry in charge of digital affairs and the French Embassy. Linguists from the Centre for Applied Linguistics in Dakar worked on it.",
+        "Kiriku has two talents. The first is listening: it turns what you say in Wolof, Pulaar or Serer into text. The second is speaking: it reads a text aloud in these languages.",
+        "Training it took 210 hours of speech. Part of it comes from Kallaama, a project in which the École polytechnique de Thiès took part: farmers recorded in Kaolack, Louga, Matam, Podor, Saint-Louis or Tambacounda. If Kiriku understands Pulaar, it is also thanks to them.",
+        "Most important of all: Kiriku is open. A student in Thiès or a startup in Dakar can download it and build their own tool on top of it. In October 2026, a competition proved it: 74 applications, 15 teams selected and three projects rewarded.",
+        "It is not perfect. In August, the model dedicated to Wolof still got about one word in five wrong. It is a solid start, not an end.",
+        "> We are no longer only customers of AI. We are beginning to make it.",
+        "## For our health",
+        "Third prize in the competition went to Sunuchat. It is a WhatsApp assistant that answers by voice, in Wolof or Pulaar, using official sources. It helps people read a prescription, sends reminders and tells them which pharmacy is on duty.",
+        "For a pregnant woman in a village in the Fouta, in northern Senegal, hearing the date of her next visit in Pulaar can change everything.",
+        "Think of the hospital too. A patient who speaks only Pulaar arrives in front of a nurse who speaks Wolof. A tool that translates speech can help them understand each other from the reception desk.",
+        "![A health worker takes a woman's blood pressure](https://images.pexels.com/photos/8248293/pexels-photo-8248293.jpeg?auto=compress&cs=tinysrgb&w=1200)",
+        "A word of caution: an AI can be wrong. It informs, it reminds, it guides. It does not replace the nurse or the doctor.",
+        "## For our education",
+        "A child learns better when they understand what they are told. Senegalese schools have started down this path: more than 640,000 pupils in the first two years of primary school have textbooks in national languages. Those in charge of the programme speak of encouraging results in reading and mathematics. They also say that textbooks and training are still lacking.",
+        "![A teacher at the blackboard in a classroom](https://images.pexels.com/photos/35610368/pexels-photo-35610368.jpeg?auto=compress&cs=tinysrgb&w=1200)",
+        "The words of science are arriving too. In Dakar, the Sentermino platform gathers terms from mathematics, physics, chemistry and life sciences in Wolof, Pulaar and Serer. A teacher can finally name things in the language of their pupils.",
+        "AI can help where resources are short: preparing an exercise in Pulaar, reading a story aloud, explaining an arithmetic lesson again as many times as needed. The teacher stays in charge, and saves time.",
+        "> Understand in your own language, then open up to others.",
+        "## For our trade",
+        "Ibou runs a shop in Thiès. He counts fast, but he does not write down his credit sales. Second prize, Tewlu Kaddu, is made for traders like him: it records sales, credit and stock, and asks for confirmation before each operation.",
+        "In the evening, Ibou can say: \"Fatou took two kilos of sugar on credit.\" At the end of the month, he knows who owes him what. He avoids arguments, and he has figures to show when he applies for a loan.",
+        "First prize, TekTalma, helps people get around. You ask for directions by voice, and it gives you the line, the stop and the journey time.",
+        "Companies are already paying for this know-how. The startup Andakia, with its Wolof-speaking assistant AWA, transcribes and analyses thousands of hours of recordings for its clients.",
+        "## For our economy",
+        "More than one person in two works, directly or indirectly, around agriculture. That is where voice can weigh heavily.",
+        "Samba grows onions near Podor. If he receives the weather and advice about the disease affecting his plants, by voice and in Pulaar, he can act the same day and save part of his harvest.",
+        "![A smiling farmer among his plants](https://images.pexels.com/photos/34705724/pexels-photo-34705724.jpeg?auto=compress&cs=tinysrgb&w=1200)",
+        "At the end of October, Senegal and the Gates Foundation also launched a partnership on AI. The first trials announced concern agriculture, health and education.",
+        "And it creates jobs: people to record and transcribe voices, correct texts, build applications and train traders. During the Youth Olympic Games, young Senegalese already showed their talent with Coumba IA, an assistant that spoke Wolof and Pulaar among 80 languages.",
+        "## What could go wrong",
+        "A prototype is not yet a service. It has to be tested with real people, corrected, and given the means to last.",
+        "There is also trust. A voice is personal data. Before you speak to a tool, ask yourself who keeps the recording, and why.",
+        "Finally, our languages are not limited to Wolof. Pulaar, Serer, Jola, Mandinka and Soninke also need voices, texts and people who look after them.",
+        "## And you, what can you do?",
+        "1. Try it: ask a question in Wolof or Pulaar to an assistant such as ChatGPT, Gemini or Claude. Note what it understands and what it misses.",
+        "2. Learn to write your language well. People who can write Wolof and Pulaar will be valuable for correcting and training these tools.",
+        "3. Look for a problem near you: a queue, a credit notebook, a leaflet that nobody reads. That is where a good project begins.",
+        "> Your grandmother's language can become the language of your innovation.",
+        "And if you want to learn to create this kind of tool, the next IBMS intake is on 18 January, in Dakar, in Thiès and online.",
+        "And you, what service would you like to use in your language?",
+        "Sources: OSIRIS, 19 August 2026 (Kiriku models) and 16 October 2026 (projects rewarded); Dakaractu, 16 October 2026 (voice data and competition); Gauthier, Ndiaye and Guissé, 2024 (Kallaama, ANSD figures and share of agriculture); APAnews, 2026 (pupils and textbooks); AllAfrica, 13 December 2026 (bilingual schooling), 17 September 2025 (Sentermino), 30 October 2026 (Gates Foundation) and 16 November 2026 (Coumba IA); OSIRIS, 1 July 2025 (AWA). Mame Diarra, Ibou, Fatou and Samba are imagined characters. Photos: Pexels."
+      ]
+    }
+  },
   'ce-que-2026-nous-apprend-pour-mieux-se-comporter-en-2027': {
     pdf: {
       fr: '/articles/ibms-lecons-2026.pdf',
